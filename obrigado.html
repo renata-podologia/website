@@ -361,27 +361,44 @@
         function montarLinkWhatsApp(dados) {
             var dataObj = new Date(dados.data + 'T00:00:00');
             var dataFormatada = dataObj.toLocaleDateString('pt-BR', {
-                weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
             });
+            var tipoLabel = dados.tipo === 'domicilio' ? '🏠 Domiciliar' : '🏢 Presencial';
+            var protocolo = dados.id ? '#' + String(dados.id).padStart(5, '0') : 'Não informado';
             var linhas = [
-                'Olá! Finalizei meu agendamento pelo site da Levità Podologia e gostaria de enviar o resumo:',
+                'Levità Podologia.',
+                '=================',
                 '',
-                'Protocolo: ' + (dados.id ? '#' + String(dados.id).padStart(5, '0') : 'Não informado'),
-                'Nome: ' + (dados.nome || ''),
-                'Telefone: ' + (dados.telefone || ''),
-                'E-mail: ' + (dados.email || 'Não informado'),
-                'Atendimento: Domiciliar',
-                'Serviço: ' + (dados.servico || ''),
-                'Data: ' + dataFormatada,
-                'Horário: ' + (dados.horario || ''),
-                'Endereço: ' + (dados.endereco || 'Não informado'),
-                'Status: ' + (dados.status || 'Confirmado'),
+                '✅ Reserva Efetuada!',
                 '',
-                'Poderiam, por gentileza, confirmar o recebimento?'
+                'Sua reserva foi efetuada e aguarda confirmação da nossa equipe. 🕐',
+                '',
+                protocolo,
+                '',
+                '👤 Nome: ' + (dados.nome || 'Não informado'),
+                '📱 Telefone: ' + (dados.telefone || 'Não informado'),
+                '📧 E-mail: ' + (dados.email || 'Não informado'),
+                '📋 Serviço: ' + (dados.servico || 'Não informado'),
+                '📍 Tipo: ' + tipoLabel,
+                '📅 Data: ' + dataFormatada,
+                '⏰ Horário: ' + (dados.horario || 'Não informado'),
+                '📌 Status: ' + (dados.status || 'Confirmado'),
+                '📅 Convite na agenda: ' + textoStatusConvite(dados.conviteAgenda),
+                '',
+                'Um e-mail de confirmação será enviado após nossa equipe validar sua reserva.',
+                '',
+                'Aguarde até 24h para receber a confirmação.',
+                '',
+                'Dúvidas? Fale conosco pelo WhatsApp.'
             ];
+            if (dados.endereco) {
+                linhas.splice(15, 0, '🏠 Endereço: ' + dados.endereco);
+            }
             return 'https://wa.me/5511978303833?text=' + encodeURIComponent(linhas.join('\n'));
         }
-
         function escaparHTML(valor) {
             return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caractere) {
                 return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caractere];
