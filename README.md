@@ -66,4 +66,5 @@ https://raw.githubusercontent.com/renata-podologia/website/main/videos/video1.mp
 
 ## Segurança
 
-Não armazene senhas, tokens administrativos ou chaves privadas no repositório. Se alguma credencial já foi publicada no histórico do Git, faça a rotação dessa credencial.
+Senha Administrativa
+Havena@2318041426
