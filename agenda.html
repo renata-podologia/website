@@ -1128,11 +1128,10 @@
 
             <div>
 
-                <strong>Reserva aguardando confirmação</strong>
+                <strong>Confirmação automática do horário</strong>
 
                 <p style="margin:4px 0 0;">
-                    Sua reserva será registrada e ficará aguardando
-                    confirmação da equipe.
+                    Ao concluir, o agendamento será registrado como confirmado automaticamente.
                 </p>
 
             </div>
@@ -1201,11 +1200,11 @@
 <script>
 /* ============================================================
    LEVITÀ PODÓLOGIA | AGENDAMENTO
-   API: LEVITA-18-OTIMIZADA-2026-09-03
+   API: LEVITA-ADMIN-23-2026-12-08
    ============================================================ */
 
 const GOOGLE_APPS_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbyLLfEBjIYOKi4suGjLO4RYLkpMuQL6x1NW6vzbppP6swJFcTuxMPWmGRwwfouF3Us/exec';
+    'https://script.google.com/macros/s/AKfycbxOYjmRbaTJ0xYwqL3VEnjLtHGJ1b7XqiSEQjWRfrO1CHdRCc4JvbofkPsqNlVZqC0/exec';
 const API_CEP_URL = 'https://viacep.com.br/ws/';
 const API_TIMEOUT = 20000;
 const CACHE_KEY = 'levita_config_v4';
@@ -1218,7 +1217,7 @@ let CONFIG = { dias: [], horarios: [], servicos: [], diasAtivos: [], horariosAti
 let agendamento = {
     id:'', data:'', horario:'', nome:'', telefone:'', email:'',
     tipo:'', servico:'', endereco:'', numero:'', complemento:'',
-    cep:'', logradouro:'', bairro:'', cidade:'', uf:'', status:'Pendente'
+    cep:'', logradouro:'', bairro:'', cidade:'', uf:'', status:''
 };
 let requestDisponibilidade = 0;
 
@@ -1983,7 +1982,7 @@ function preencherResumo() {
         linhaResumo('Data',dataTexto)+
         linhaResumo('Horário',agendamento.horario)+
         linhaResumo('Endereço',agendamento.endereco)+
-        linhaResumo('Status','Aguardando confirmação',false);
+        linhaResumo('Status',agendamento.status || 'Será confirmado ao concluir',false);
 }
 
 function linhaResumo(rotulo,valor) {
@@ -2029,20 +2028,38 @@ async function confirmarAgendamento() {
             numero:agendamento.numero,
             complemento:agendamento.complemento,
             cep:agendamento.cep,
-            status:'Pendente'
+            status:'Confirmado'
         };
 
         const resposta=await apiPost('salvarAgendamento',dados);
         logJSON('🎉 AGENDAMENTO SALVO',resposta);
 
+        const registro=resposta.agendamento || {};
+        agendamento.id=registro.id || resposta.id || '';
+        agendamento.status=registro.status || 'Confirmado';
+
+        const dadosConfirmacao={
+            id:agendamento.id,
+            data:registro.data || dados.data,
+            horario:registro.hora || registro.horario || dados.hora,
+            nome:registro.nome || dados.nome,
+            telefone:registro.telefone || dados.telefone,
+            email:registro.email || dados.email,
+            tipo:agendamento.tipo,
+            servico:registro.servico || dados.servico,
+            endereco:registro.endereco || dados.endereco,
+            status:agendamento.status
+        };
+        sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
+
         limparCache();
-        mostrarToast('Agendamento realizado com sucesso!','sucesso');
-        botao.innerHTML='<i class="fas fa-check"></i> Reserva realizada';
+        preencherResumo();
+        mostrarToast('Agendamento confirmado com sucesso!','sucesso');
+        botao.innerHTML='<i class="fas fa-check"></i> Agendamento confirmado';
 
         setTimeout(()=>{
-            if(window.location.pathname.endsWith('obrigado.html'))return;
             window.location.href='obrigado.html';
-        },1200);
+        },900);
 
     } catch(e) {
         addLog('💥 FALHA AO SALVAR: '+(e.message||e),'erro');

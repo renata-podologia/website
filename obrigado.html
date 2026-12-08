@@ -342,7 +342,7 @@
             
             var btnWhatsApp = document.getElementById('btn-whatsapp');
             if (btnWhatsApp) {
-                btnWhatsApp.href = 'https://wa.me/5511978303833?text=Olá!%20Vim%20pelo%20site%20e%20fiz%20uma%20reserva%20que%20está%20aguardando%20confirmação.';
+                btnWhatsApp.href = 'https://wa.me/5511978303833?text=Olá!%20Vim%20pelo%20site%20e%20meu%20agendamento%20foi%20confirmado.';
             }
             
             setTimeout(function() {
@@ -350,6 +350,12 @@
             }, 500);
         });
         
+        function escaparHTML(valor) {
+            return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caractere) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caractere];
+            });
+        }
+
         // ============================================
         // FUNÇÃO PARA EXIBIR DETALHES
         // ============================================
@@ -371,14 +377,14 @@
             document.getElementById('protocolo').textContent = protocolo;
             
             container.innerHTML = 
-                '<div class="linha"><span class="rotulo">👤 Nome</span><span class="valor">' + dados.nome + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📱 Telefone</span><span class="valor">' + dados.telefone + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📧 E-mail</span><span class="valor">' + (dados.email || 'Não informado') + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📋 Serviço</span><span class="valor"><strong>' + dados.servico + '</strong></span></div>' +
-                '<div class="linha"><span class="rotulo">📍 Tipo</span><span class="valor">' + tipoLabel + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📅 Data</span><span class="valor">' + dataFormatada + '</span></div>' +
-                '<div class="linha"><span class="rotulo">⏰ Horário</span><span class="valor">' + dados.horario + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📌 Status</span><span class="valor"><span class="status-badge">⏳ Aguardando Confirmação</span></span></div>';
+                '<div class="linha"><span class="rotulo">👤 Nome</span><span class="valor">' + escaparHTML(dados.nome) + '</span></div>' +
+                '<div class="linha"><span class="rotulo">📱 Telefone</span><span class="valor">' + escaparHTML(dados.telefone) + '</span></div>' +
+                '<div class="linha"><span class="rotulo">📧 E-mail</span><span class="valor">' + escaparHTML(dados.email || 'Não informado') + '</span></div>' +
+                '<div class="linha"><span class="rotulo">📋 Serviço</span><span class="valor"><strong>' + escaparHTML(dados.servico) + '</strong></span></div>' +
+                '<div class="linha"><span class="rotulo">📍 Tipo</span><span class="valor">' + escaparHTML(tipoLabel) + '</span></div>' +
+                '<div class="linha"><span class="rotulo">📅 Data</span><span class="valor">' + escaparHTML(dataFormatada) + '</span></div>' +
+                '<div class="linha"><span class="rotulo">⏰ Horário</span><span class="valor">' + escaparHTML(dados.horario) + '</span></div>' +
+                '<div class="linha"><span class="rotulo">📌 Status</span><span class="valor"><span class="status-badge">' + escaparHTML(dados.status || 'Confirmado') + '</span></span></div>';
         }
     </script>
 </body>
