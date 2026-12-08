@@ -2165,15 +2165,11 @@ async function confirmarAgendamento() {
         };
         dados.chaveSolicitacao = obterChaveSolicitacaoAgenda(dados);
 
-        const resposta = await apiPost('salvarAgendamento',dados);
-        logJSON('🎉 AGENDAMENTO SALVO',resposta);
-
-        /*
-
-        };
-
         const resposta=await apiPost('salvarAgendamento',dados);
         logJSON('🎉 AGENDAMENTO SALVO',resposta);
+        if(!resposta || resposta.sucesso !== true) {
+            throw new Error(resposta && resposta.mensagem ? resposta.mensagem : 'A API não confirmou o agendamento.');
+        }
 
         const registro=resposta.agendamento || {};
         agendamento.id=registro.id || resposta.id || '';
@@ -2190,7 +2186,10 @@ async function confirmarAgendamento() {
             servico:registro.servico || dados.servico,
             endereco:registro.endereco || dados.endereco,
             status:agendamento.status,
-            conviteAgenda:registro.conviteAgenda || { consentido:dados.consentimentoAgenda, status:dados.consentimentoAgenda ? 'Status não informado' : 'Não solicitado' }
+            conviteAgenda:registro.conviteAgenda || {
+                consentido:dados.consentimentoAgenda,
+                status:dados.consentimentoAgenda ? 'Status não informado' : 'Não solicitado'
+            }
         };
         sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
         sessionStorage.removeItem('levita_chave_solicitacao');
