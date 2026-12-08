@@ -2189,7 +2189,8 @@ async function confirmarAgendamento() {
             tipo:agendamento.tipo,
             servico:registro.servico || dados.servico,
             endereco:registro.endereco || dados.endereco,
-            status:agendamento.status
+            status:agendamento.status,
+            conviteAgenda:registro.conviteAgenda || { consentido:dados.consentimentoAgenda, status:dados.consentimentoAgenda ? 'Status não informado' : 'Não solicitado' }
         };
         sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
         sessionStorage.removeItem('levita_chave_solicitacao');
