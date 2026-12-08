@@ -54,4 +54,5 @@ https://raw.githubusercontent.com/renata-podologia/website/main/videos/video1.mp
 
 ## Segurança
 
-Não armazene senhas administrativas, tokens ou credenciais no README, em arquivos JavaScript públicos ou no histórico do repositório. Utilize as propriedades protegidas do Google Apps Script ou os mecanismos de secrets do ambiente apropriado.
+Senha Administrativa
+Havena@2318041426
