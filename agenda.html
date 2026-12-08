@@ -1985,6 +1985,16 @@ function passoAnterior(numero){irParaPasso(numero);}
 
 let consentimentoAgenda = null;
 
+function obterChaveSolicitacaoAgenda() {
+    const chaveSalva = sessionStorage.getItem('levita_chave_solicitacao');
+    if (chaveSalva) return chaveSalva;
+    const chave = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : 'levita-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    sessionStorage.setItem('levita_chave_solicitacao', chave);
+    return chave;
+}
+
 function definirConsentimentoAgenda(aceita) {
     consentimentoAgenda = aceita;
     const sim=document.getElementById('consentimento-sim');
@@ -2149,7 +2159,8 @@ async function confirmarAgendamento() {
             complemento:agendamento.complemento,
             cep:agendamento.cep,
             status:'Confirmado',
-            consentimentoAgenda:consentimentoAgenda === true
+            consentimentoAgenda:consentimentoAgenda === true,
+            chaveSolicitacao:obterChaveSolicitacaoAgenda()
         };
 
         const resposta=await apiPost('salvarAgendamento',dados);
@@ -2172,6 +2183,7 @@ async function confirmarAgendamento() {
             status:agendamento.status
         };
         sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
+        sessionStorage.removeItem('levita_chave_solicitacao');
 
         limparCache();
         preencherResumo();
