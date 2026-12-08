@@ -366,32 +366,32 @@
                 month: 'long',
                 year: 'numeric'
             });
-            var tipoLabel = dados.tipo === 'domicilio' ? '\\ud83c\\udfe0 Domiciliar' : '\\ud83c\\udfe2 Presencial';
+            var tipoLabel = dados.tipo === 'domicilio' ? '\ud83c\udfe0 Domiciliar' : '\ud83c\udfe2 Presencial';
             var protocolo = dados.id ? '#' + String(dados.id).padStart(5, '0') : 'Não informado';
             var linhas = [
                 'Levità Podologia.',
                 '=================',
                 '',
-                '\\ud83d\\udce5 Novo agendamento recebido!',
+                '\ud83d\udce5 Novo agendamento recebido!',
                 '',
                 'Você recebeu um novo agendamento pelo site. Confira os dados abaixo:',
                 '',
                 'Protocolo: ' + protocolo,
                 '',
-                '\\ud83d\\udc64 Cliente: ' + (dados.nome || 'Não informado'),
-                '\\ud83d\\udcf1 Telefone: ' + (dados.telefone || 'Não informado'),
-                '\\ud83d\\udce7 E-mail: ' + (dados.email || 'Não informado'),
-                '\\ud83d\\udccb Serviço: ' + (dados.servico || 'Não informado'),
-                '\\ud83d\\udccd Tipo de atendimento: ' + tipoLabel,
-                '\\ud83d\\udcc5 Data: ' + dataFormatada,
-                '\\u23f0 Horário: ' + (dados.horario || 'Não informado'),
-                '\\ud83d\\udccc Status: ' + (dados.status || 'Confirmado'),
-                '\\ud83d\\udcc5 Convite na agenda: ' + textoStatusConvite(dados.conviteAgenda)
+                '\ud83d\udc64 Cliente: ' + (dados.nome || 'Não informado'),
+                '\ud83d\udcf1 Telefone: ' + (dados.telefone || 'Não informado'),
+                '\ud83d\udce7 E-mail: ' + (dados.email || 'Não informado'),
+                '\ud83d\udccb Serviço: ' + (dados.servico || 'Não informado'),
+                '\ud83d\udccd Tipo de atendimento: ' + tipoLabel,
+                '\ud83d\udcc5 Data: ' + dataFormatada,
+                '\u23f0 Horário: ' + (dados.horario || 'Não informado'),
+                '\ud83d\udccc Status: ' + (dados.status || 'Confirmado'),
+                '\ud83d\udcc5 Convite na agenda: ' + textoStatusConvite(dados.conviteAgenda)
             ];
             if (dados.endereco) {
-                linhas.splice(15, 0, '\\ud83c\\udfe0 Endereço: ' + dados.endereco);
+                linhas.splice(15, 0, '\ud83c\udfe0 Endereço: ' + dados.endereco);
             }
-            return 'https://wa.me/5511978303833?text=' + encodeURIComponent(linhas.join('\\n'));
+            return 'https://wa.me/5511978303833?text=' + encodeURIComponent(linhas.join('\n'));
         }
 
         function escaparHTML(valor) {
