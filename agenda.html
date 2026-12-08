@@ -531,65 +531,6 @@
             background: #198754;
         }
 
-        .log-panel {
-            margin-top: 35px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #dbe3e5;
-            background: #11191b;
-            color: #dce8e9;
-        }
-
-        .log-header {
-            padding: 12px 15px;
-            background: #1d292c;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .log-header strong {
-            color: white;
-        }
-
-        .log-clear {
-            border: 0;
-            background: #394b4f;
-            color: white;
-            padding: 6px 10px;
-            border-radius: 7px;
-            cursor: pointer;
-        }
-
-        #log {
-            max-height: 300px;
-            overflow-y: auto;
-            padding: 12px 15px;
-            font-family: Consolas, monospace;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .log-item {
-            padding: 2px 0;
-        }
-
-        .log-item.sucesso {
-            color: #7ee2a8;
-        }
-
-        .log-item.erro {
-            color: #ff8989;
-        }
-
-        .log-item.warning {
-            color: #ffd166;
-        }
-
-        .log-item.info {
-            color: #b9dfe5;
-        }
-
         .api-status {
             display: inline-flex;
             align-items: center;
@@ -714,41 +655,7 @@
         }
     </style>
 
-<style>
-/* Console de diagnóstico visível */
-.log-panel{
-    display:block !important;
-    margin-top:24px;
-    border:1px solid rgba(0,128,128,.25);
-    border-radius:12px;
-    overflow:hidden;
-    background:#0f172a;
-}
-.log-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:12px 16px;
-    color:#fff;
-    background:#134e4a;
-}
-#log{
-    display:block !important;
-    min-height:120px;
-    max-height:360px;
-    overflow-y:auto;
-    padding:12px 16px;
-    font-family:Consolas,Monaco,monospace;
-    font-size:12px;
-    line-height:1.55;
-    color:#d1fae5;
-    white-space:pre-wrap;
-}
-#log .log-item{margin:2px 0;}
-#log .log-item.erro{color:#fecaca;}
-#log .log-item.sucesso{color:#bbf7d0;}
-#log .log-item.info{color:#d1fae5;}
-</style>
+
 
 </head>
 
@@ -1230,31 +1137,6 @@
                 Concluir agendamento
             </button>
         </div>
-    </div>
-
-    <!-- LOG -->
-    <div class="log-panel">
-
-        <div class="log-header">
-
-            <strong>
-                <i class="fas fa-terminal"></i>
-                Log de diagnóstico da agenda
-            </strong>
-
-            <button
-                type="button"
-                class="log-clear"
-                onclick="limparLog()">
-
-                Limpar
-
-            </button>
-
-        </div>
-
-        <div id="log"></div>
-
     </div>
 
 </div>
