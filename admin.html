@@ -723,11 +723,12 @@
             </div>
         </div>
     </div>
+<script src="api-config.js"></script>
 <script>
         // ============================================
         // GOOGLE APPS SCRIPT: fonte oficial dos agendamentos
         // ============================================
-        var GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOYjmRbaTJ0xYwqL3VEnjLtHGJ1b7XqiSEQjWRfrO1CHdRCc4JvbofkPsqNlVZqC0/exec';
+        var GOOGLE_APPS_SCRIPT_URL = window.LEVITA_API_URL;
 
         // O Google Apps Script é a fonte oficial dos agendamentos e configurações.
         var tokenAdminSessao = ''; // Mantido apenas em memória enquanto esta página estiver aberta.
