@@ -350,7 +350,7 @@
             
             var btnWhatsApp = document.getElementById('btn-whatsapp');
             if (btnWhatsApp) {
-                btnWhatsApp.href = 'https://wa.me/5511978303833?text=Olá!%20Vim%20pelo%20site%20e%20meu%20agendamento%20foi%20confirmado.';
+                btnWhatsApp.href = montarLinkWhatsApp(dados);
             }
             
             setTimeout(function() {
@@ -358,6 +358,30 @@
             }, 500);
         });
         
+        function montarLinkWhatsApp(dados) {
+            var dataObj = new Date(dados.data + 'T00:00:00');
+            var dataFormatada = dataObj.toLocaleDateString('pt-BR', {
+                weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+            var linhas = [
+                'Olá! Finalizei meu agendamento pelo site da Levità Podologia e gostaria de enviar o resumo:',
+                '',
+                'Protocolo: ' + (dados.id ? '#' + String(dados.id).padStart(5, '0') : 'Não informado'),
+                'Nome: ' + (dados.nome || ''),
+                'Telefone: ' + (dados.telefone || ''),
+                'E-mail: ' + (dados.email || 'Não informado'),
+                'Atendimento: Domiciliar',
+                'Serviço: ' + (dados.servico || ''),
+                'Data: ' + dataFormatada,
+                'Horário: ' + (dados.horario || ''),
+                'Endereço: ' + (dados.endereco || 'Não informado'),
+                'Status: ' + (dados.status || 'Confirmado'),
+                '',
+                'Poderiam, por gentileza, confirmar o recebimento?'
+            ];
+            return 'https://wa.me/5511978303833?text=' + encodeURIComponent(linhas.join('\\n'));
+        }
+
         function escaparHTML(valor) {
             return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caractere) {
                 return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[caractere];
