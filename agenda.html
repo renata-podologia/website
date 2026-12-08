@@ -1985,13 +1985,15 @@ function passoAnterior(numero){irParaPasso(numero);}
 
 let consentimentoAgenda = null;
 
-function obterChaveSolicitacaoAgenda() {
-    const chaveSalva = sessionStorage.getItem('levita_chave_solicitacao');
-    if (chaveSalva) return chaveSalva;
+function obterChaveSolicitacaoAgenda(dados) {
+    const fingerprint = JSON.stringify(dados);
+    let registro = null;
+    try { registro = JSON.parse(sessionStorage.getItem('levita_chave_solicitacao') || 'null'); } catch (_) {}
+    if (registro && registro.fingerprint === fingerprint && registro.chave) return registro.chave;
     const chave = (window.crypto && typeof window.crypto.randomUUID === 'function')
         ? window.crypto.randomUUID()
         : 'levita-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-    sessionStorage.setItem('levita_chave_solicitacao', chave);
+    sessionStorage.setItem('levita_chave_solicitacao', JSON.stringify({ fingerprint, chave }));
     return chave;
 }
 
@@ -2159,8 +2161,15 @@ async function confirmarAgendamento() {
             complemento:agendamento.complemento,
             cep:agendamento.cep,
             status:'Confirmado',
-            consentimentoAgenda:consentimentoAgenda === true,
-            chaveSolicitacao:obterChaveSolicitacaoAgenda()
+            consentimentoAgenda:consentimentoAgenda === true
+        };
+        dados.chaveSolicitacao = obterChaveSolicitacaoAgenda(dados);
+
+        const resposta = await apiPost('salvarAgendamento',dados);
+        logJSON('🎉 AGENDAMENTO SALVO',resposta);
+
+        /*
+
         };
 
         const resposta=await apiPost('salvarAgendamento',dados);
