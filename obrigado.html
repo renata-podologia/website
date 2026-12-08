@@ -328,7 +328,15 @@
             var dadosStr = sessionStorage.getItem('agendamento_confirmado');
             
             if (!dadosStr) {
-                window.location.href = 'index.html';
+                document.querySelector('.header p').textContent = 'Não foi possível recuperar os detalhes desta sessão.';
+                document.querySelector('.container > p').textContent = 'Se você acabou de concluir o formulário, não tente agendar novamente. Entre em contato com a Levità para confirmar o registro.';
+                document.getElementById('protocolo').textContent = 'Protocolo indisponível';
+                document.getElementById('detalhes-agendamento').innerHTML =
+                    '<p>Os dados do agendamento não ficaram disponíveis nesta página. Para evitar duplicidade, confirme com a equipe antes de enviar uma nova solicitação.</p>';
+                document.querySelector('.info-extra').innerHTML =
+                    '<p><i class="fas fa-exclamation-circle"></i> Sua solicitação pode ter sido registrada, mas não foi possível carregar os detalhes. Fale com a Levità pelo WhatsApp para verificar.</p>';
+                var btnWhatsAppErro = document.getElementById('btn-whatsapp');
+                if (btnWhatsAppErro) btnWhatsAppErro.href = 'https://wa.me/5511978303833?text=Olá!%20Concluí%20o%20formulário%20de%20agendamento%20no%20site,%20mas%20a%20página%20não%20mostrou%20meus%20dados.%20Podem%20verificar%20se%20foi%20registrado?';
                 return;
             }
             
