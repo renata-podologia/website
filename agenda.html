@@ -1197,14 +1197,14 @@
 
 </div>
 
+<script src="api-config.js"></script>
 <script>
 /* ============================================================
    LEVITÀ PODÓLOGIA | AGENDAMENTO
    API: LEVITA-ADMIN-23-2026-12-08
    ============================================================ */
 
-const GOOGLE_APPS_SCRIPT_URL =
-    'https://script.google.com/macros/s/AKfycbxOYjmRbaTJ0xYwqL3VEnjLtHGJ1b7XqiSEQjWRfrO1CHdRCc4JvbofkPsqNlVZqC0/exec';
+const GOOGLE_APPS_SCRIPT_URL = window.LEVITA_API_URL;
 const API_CEP_URL = 'https://viacep.com.br/ws/';
 const API_TIMEOUT = 20000;
 const CACHE_KEY = 'levita_config_v4';
