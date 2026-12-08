@@ -36,6 +36,18 @@ O arquivo disponibiliza o endereço em `window.LEVITA_API_URL` e a identificaç�
 
 Não coloque tokens administrativos, senhas, chaves privadas ou outras credenciais nesse arquivo. Ele é carregado pelo navegador e seu conteúdo é público.
 
+## Convite opcional para o Google Calendar
+
+No passo final de `agenda.html`, o cliente pode escolher, de forma opcional e desmarcada por padrão, receber um convite para adicionar o atendimento à própria agenda.
+
+- O formulário envia o campo booleano `consentimentoAgenda` à API.
+- A API v24 grava o consentimento e o estado do convite nas colunas T, U e V da aba `Agendamentos`, preservando a coluna S existente.
+- Quando há consentimento, o Apps Script cria o evento no calendário padrão da conta que executa o Web App e envia o convite ao e-mail informado pelo cliente.
+- O compromisso só aparece na agenda pessoal do cliente depois que ele aceita o convite.
+- A integração exige autorização do serviço Google Calendar e implantação do Web App para executar como a conta proprietária do script.
+
+A ativação deste recurso depende da publicação da API v24 no Google Apps Script. Não mescle este PR antes de atualizar e autorizar a API.
+
 ## Estrutura principal
 
 - `index.html`: página inicial.
@@ -54,5 +66,4 @@ https://raw.githubusercontent.com/renata-podologia/website/main/videos/video1.mp
 
 ## Segurança
 
-Senha Administrativa
-Havena@2318041426
+Não armazene senhas, tokens administrativos ou chaves privadas no repositório. Se alguma credencial já foi publicada no histórico do Git, faça a rotação dessa credencial.

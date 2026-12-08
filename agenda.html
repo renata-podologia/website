@@ -612,6 +612,72 @@
             color: #dc3545;
         }
 
+        .consentimento-intro {
+            max-width: 680px;
+            margin: 0 auto 24px;
+            color: #5c7075;
+            line-height: 1.65;
+            text-align: center;
+        }
+        .consentimento-opcoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .opcao-consentimento {
+            min-height: 150px;
+            padding: 22px;
+            border: 2px solid #e5eaeb;
+            border-radius: 16px;
+            background: #fff;
+            color: #40575b;
+            text-align: left;
+            cursor: pointer;
+            transition: .2s;
+            font: inherit;
+        }
+        .opcao-consentimento:hover {
+            border-color: #9ab2b5;
+            background: #f8fbfa;
+        }
+        .opcao-consentimento.selecionada {
+            border-color: #2F5D62;
+            background: #f0f6f5;
+            box-shadow: 0 0 0 2px rgba(47,93,98,.08);
+        }
+        .opcao-consentimento i {
+            display: block;
+            margin-bottom: 12px;
+            color: #2F5D62;
+            font-size: 1.5rem;
+        }
+        .opcao-consentimento strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #2F5D62;
+        }
+        .opcao-consentimento small {
+            display: block;
+            color: #718287;
+            line-height: 1.5;
+        }
+        .consentimento-aviso {
+            max-width: 760px;
+            margin: 18px auto 0;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: #f4f7f7;
+            color: #607276;
+            font-size: .9rem;
+            line-height: 1.5;
+        }
+        @media(max-width: 600px) {
+            .consentimento-opcoes { grid-template-columns: 1fr; }
+            .opcao-consentimento { min-height: auto; }
+        }
+
         @media(max-width: 768px) {
             body {
                 padding: 10px;
@@ -737,8 +803,14 @@
 
         <div class="passo" data-passo="5">
             <span class="numero">5</span>
-            <i class="fas fa-check-circle"></i>
-            Confirmar
+            <i class="fas fa-clipboard-check"></i>
+            Revisão
+        </div>
+
+        <div class="passo" data-passo="6">
+            <span class="numero">6</span>
+            <i class="fas fa-calendar-plus"></i>
+            Agenda
         </div>
 
     </div>
@@ -1118,56 +1190,80 @@
     <div class="passo-conteudo" id="passo-5">
 
         <h3 class="passo-title">
-            <i class="fas fa-check-circle"></i>
-            Confirme seus dados
+            <i class="fas fa-clipboard-check"></i>
+            Revise seu agendamento
         </h3>
 
         <div class="info-reserva">
-
             <i class="fas fa-clock"></i>
-
             <div>
-
-                <strong>Confirmação automática do horário</strong>
-
+                <strong>Confira os dados antes de concluir</strong>
                 <p style="margin:4px 0 0;">
-                    Ao concluir, o agendamento será registrado como confirmado automaticamente.
+                    Verifique se o serviço, a data, o horário e seus dados estão corretos.
                 </p>
-
             </div>
-
         </div>
 
-        <div
-            class="resumo-agendamento"
-            id="resumo-agendamento">
+        <div class="resumo-agendamento" id="resumo-agendamento"></div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-voltar" onclick="passoAnterior(4)">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </button>
+            <button type="button" class="btn btn-primario" onclick="proximoPasso(6)">
+                Continuar
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- PASSO 6: CONSENTIMENTO GOOGLE CALENDAR -->
+    <div class="passo-conteudo" id="passo-6">
+
+        <h3 class="passo-title" style="text-align:center;">
+            <i class="fas fa-calendar-plus"></i>
+            Deseja adicionar este atendimento à sua agenda?
+        </h3>
+
+        <p class="consentimento-intro">
+            Você pode receber um convite do Google Calendar no endereço
+            <strong id="email-convite"></strong> para incluir seu atendimento da Levità na sua agenda.
+            Escolha uma das opções abaixo.
+        </p>
+
+        <div class="consentimento-opcoes">
+            <button type="button" class="opcao-consentimento" id="consentimento-sim"
+                    aria-pressed="false" onclick="definirConsentimentoAgenda(true)">
+                <i class="fas fa-calendar-check"></i>
+                <strong>Sim, quero receber o convite</strong>
+                <small>Enviaremos um convite para seu e-mail. O evento só entra na sua agenda pessoal quando você aceitar.</small>
+            </button>
+
+            <button type="button" class="opcao-consentimento" id="consentimento-nao"
+                    aria-pressed="false" onclick="definirConsentimentoAgenda(false)">
+                <i class="fas fa-calendar-minus"></i>
+                <strong>Não, obrigado</strong>
+                <small>Seu agendamento será concluído normalmente, sem envio de convite para a agenda.</small>
+            </button>
+        </div>
+
+        <div class="consentimento-aviso">
+            <i class="fas fa-lock"></i>
+            Sua escolha é opcional. O agendamento será confirmado mesmo que você não queira receber o convite.
         </div>
 
         <div class="form-actions">
-
-            <button
-                type="button"
-                class="btn btn-voltar"
-                onclick="passoAnterior(4)">
-
+            <button type="button" class="btn btn-voltar" onclick="passoAnterior(5)">
                 <i class="fas fa-arrow-left"></i>
-                Voltar
-
+                Voltar à revisão
             </button>
-
-            <button
-                type="button"
-                class="btn btn-success"
-                id="btn-confirmar"
-                onclick="confirmarAgendamento()">
-
-                <i class="fas fa-save"></i>
-                Efetuar Reserva
-
+            <button type="button" class="btn btn-success" id="btn-confirmar"
+                    onclick="confirmarAgendamento()">
+                <i class="fas fa-check"></i>
+                Concluir agendamento
             </button>
-
         </div>
-
     </div>
 
     <!-- LOG -->
@@ -1878,10 +1974,42 @@ async function proximoPasso(numero) {
     if(!ok)return;
 
     if(numero===5)preencherResumo();
+    if(numero===6) {
+        const email=document.getElementById('email-convite');
+        if(email)email.textContent=agendamento.email || document.getElementById('email')?.value.trim() || '';
+    }
     irParaPasso(numero);
 }
 
 function passoAnterior(numero){irParaPasso(numero);}
+
+let consentimentoAgenda = null;
+
+function obterChaveSolicitacaoAgenda(dados) {
+    const fingerprint = JSON.stringify(dados);
+    let registro = null;
+    try { registro = JSON.parse(sessionStorage.getItem('levita_chave_solicitacao') || 'null'); } catch (_) {}
+    if (registro && registro.fingerprint === fingerprint && registro.chave) return registro.chave;
+    const chave = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : 'levita-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    sessionStorage.setItem('levita_chave_solicitacao', JSON.stringify({ fingerprint, chave }));
+    return chave;
+}
+
+function definirConsentimentoAgenda(aceita) {
+    consentimentoAgenda = aceita;
+    const sim=document.getElementById('consentimento-sim');
+    const nao=document.getElementById('consentimento-nao');
+    if(sim) {
+        sim.classList.toggle('selecionada',aceita===true);
+        sim.setAttribute('aria-pressed',String(aceita===true));
+    }
+    if(nao) {
+        nao.classList.toggle('selecionada',aceita===false);
+        nao.setAttribute('aria-pressed',String(aceita===false));
+    }
+}
 
 function validarPasso1() {
     const nome=document.getElementById('nome')?.value.trim();
@@ -1993,6 +2121,10 @@ function linhaResumo(rotulo,valor) {
    CONFIRMAÇÃO
    ============================================================ */
 async function confirmarAgendamento() {
+    if(consentimentoAgenda===null) {
+        mostrarToast('Escolha se deseja ou não receber o convite para sua agenda.','erro');
+        return;
+    }
     if(!validarPasso1()||!validarPasso2()||!validarPasso3())return;
     if(!(await validarPasso4()))return;
 
@@ -2028,11 +2160,16 @@ async function confirmarAgendamento() {
             numero:agendamento.numero,
             complemento:agendamento.complemento,
             cep:agendamento.cep,
-            status:'Confirmado'
+            status:'Confirmado',
+            consentimentoAgenda:consentimentoAgenda === true
         };
+        dados.chaveSolicitacao = obterChaveSolicitacaoAgenda(dados);
 
         const resposta=await apiPost('salvarAgendamento',dados);
         logJSON('🎉 AGENDAMENTO SALVO',resposta);
+        if(!resposta || resposta.sucesso !== true) {
+            throw new Error(resposta && resposta.mensagem ? resposta.mensagem : 'A API não confirmou o agendamento.');
+        }
 
         const registro=resposta.agendamento || {};
         agendamento.id=registro.id || resposta.id || '';
@@ -2048,9 +2185,14 @@ async function confirmarAgendamento() {
             tipo:agendamento.tipo,
             servico:registro.servico || dados.servico,
             endereco:registro.endereco || dados.endereco,
-            status:agendamento.status
+            status:agendamento.status,
+            conviteAgenda:registro.conviteAgenda || {
+                consentido:dados.consentimentoAgenda,
+                status:dados.consentimentoAgenda ? 'Status não informado' : 'Não solicitado'
+            }
         };
         sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
+        sessionStorage.removeItem('levita_chave_solicitacao');
 
         limparCache();
         preencherResumo();

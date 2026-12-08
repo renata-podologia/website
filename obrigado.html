@@ -359,6 +359,12 @@
         // ============================================
         // FUNÇÃO PARA EXIBIR DETALHES
         // ============================================
+        function textoStatusConvite(convite) {
+            if (!convite || convite.consentido !== true) return 'Você optou por não receber o convite.';
+            if (convite.status === 'Convite enviado') return 'Convite enviado para seu e-mail. Aceite o convite para incluir na sua agenda.';
+            return 'Seu agendamento está confirmado, mas não foi possível enviar o convite. Entre em contato com a Levità se desejar recebê-lo.';
+        }
+
         function exibirDetalhes(dados) {
             var container = document.getElementById('detalhes-agendamento');
             
@@ -384,7 +390,8 @@
                 '<div class="linha"><span class="rotulo">📍 Tipo</span><span class="valor">' + escaparHTML(tipoLabel) + '</span></div>' +
                 '<div class="linha"><span class="rotulo">📅 Data</span><span class="valor">' + escaparHTML(dataFormatada) + '</span></div>' +
                 '<div class="linha"><span class="rotulo">⏰ Horário</span><span class="valor">' + escaparHTML(dados.horario) + '</span></div>' +
-                '<div class="linha"><span class="rotulo">📌 Status</span><span class="valor"><span class="status-badge">' + escaparHTML(dados.status || 'Confirmado') + '</span></span></div>';
+                '<div class="linha"><span class="rotulo">📌 Status</span><span class="valor"><span class="status-badge">' + escaparHTML(dados.status || 'Confirmado') + '</span></span></div>' +
+                '<div class="linha"><span class="rotulo">📅 Convite na agenda</span><span class="valor">' + escaparHTML(textoStatusConvite(dados.conviteAgenda)) + '</span></div>';
         }
     </script>
 </body>
