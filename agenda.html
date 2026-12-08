@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento | Levità Podologia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f4f7f7;
+            color: #1e2b2f;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: #2F5D62;
+            margin: 0 0 8px;
+        }
+
+        .header-title span {
+            color: #C9A227;
+        }
+
+        .header-subtitle {
+            color: #5c7075;
+            margin: 0;
+        }
+
+        .passo-indicador {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .passo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: #f3f5f6;
+            color: #8a9ea3;
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .passo.ativo {
+            background: #2F5D62;
+            color: white;
+        }
+
+        .passo .numero {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,.2);
+        }
+
+        .passo-conteudo {
+            display: none;
+        }
+
+        .passo-conteudo.ativo {
+            display: block;
+            animation: fade .3s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .passo-title {
+            color: #2F5D62;
+            font-family: 'Poppins', sans-serif;
+            margin: 0 0 22px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #2F5D62;
+            font-weight: 600;
+        }
+
+        .obrigatorio {
+            color: #dc3545;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8a9ea3;
+            pointer-events: none;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 15px 13px 45px;
+            border: 2px solid #e7ecee;
+            border-radius: 12px;
+            background: #fafbfb;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #2F5D62;
+            background: white;
+        }
+
+        .tipo-atendimento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tipo-btn,
+        .servico-btn,
+        .horario-btn {
+            cursor: pointer;
+            border: 2px solid #e5eaeb;
+            background: white;
+            border-radius: 14px;
+            transition: .2s;
+        }
+
+        .tipo-btn {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #2F5D62;
+        }
+
+        .tipo-btn i {
+            font-size: 2.5rem;
+            color: #C9A227;
+        }
+
+        .tipo-btn span {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .tipo-btn small {
+            color: #718287;
+        }
+
+        .tipo-btn:hover,
+        .tipo-btn.selecionado,
+        .servico-btn:hover,
+        .servico-btn.selecionado {
+            border-color: #2F5D62;
+            background: #f3f8f8;
+        }
+
+        .endereco-completo {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #f4f8f8;
+        }
+
+        .endereco-completo.visivel {
+            display: block;
+        }
+
+        .endereco-completo p {
+            margin: 7px 0;
+        }
+
+        .endereco-completo .label {
+            font-weight: 700;
+            color: #2F5D62;
+        }
+
+        .cep-busca-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cep-busca-group .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .servicos-escolha {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .servico-btn {
+            padding: 17px;
+            text-align: left;
+            color: #2F5D62;
+            font-weight: 600;
+        }
+
+        .servico-btn i {
+            color: #C9A227;
+            margin-right: 7px;
+        }
+
+        .servico-descricao {
+            display: block;
+            margin-top: 7px;
+            color: #718287;
+            font-size: .82rem;
+            font-weight: 400;
+        }
+
+        .input-icon select {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 1px solid #d7e0e2;
+            border-radius: 10px;
+            background: white;
+            color: #2F5D62;
+            font: inherit;
+            font-weight: 600;
+            appearance: auto;
+        }
+
+        .input-icon select:focus {
+            outline: none;
+            border-color: #2F5D62;
+            box-shadow: 0 0 0 3px rgba(47, 93, 98, .10);
+        }
+
+        .agenda-layout { align-items: start; }
+        .calendario {
+            border: 1px solid #d7e0e2; border-radius: 14px; padding: 14px;
+            background: #fff; max-width: 440px;
+        }
+        .calendario-topo { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; color:#2F5D62; }
+        .cal-nav { width:36px; height:36px; border:1px solid #d7e0e2; border-radius:9px; background:#fff; color:#2F5D62; cursor:pointer; }
+        .cal-nav:disabled { opacity:.35; cursor:not-allowed; }
+        .calendario-semana, .calendario-dias { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+        .calendario-semana { margin-bottom:7px; text-align:center; color:#718287; font-size:.78rem; font-weight:700; }
+        .calendario-dias button, .cal-dia-vazio { min-width:0; aspect-ratio:1; }
+        .calendario-dias button { border:1px solid transparent; border-radius:9px; background:#f3f6f6; color:#2F5D62; font:inherit; font-weight:600; cursor:pointer; }
+        .calendario-dias button.disponivel:hover, .calendario-dias button.selecionado { background:#2F5D62; color:#fff; border-color:#2F5D62; }
+        .calendario-dias button.hoje { box-shadow:inset 0 0 0 1px #C9A227; }
+        .calendario-dias button:disabled { background:#f7f8f8; color:#b3bfc1; cursor:not-allowed; opacity:.7; }
+        .calendario-ajuda { margin:12px 0 0; color:#718287; font-size:.78rem; line-height:1.45; }
+        .cal-dia-vazio { display:block; }
+        @media(max-width:768px) { .calendario { max-width:none; } }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 10px;
+        }
+
+        .horario-btn {
+            padding: 14px 8px;
+            font-weight: 700;
+            color: #2F5D62;
+        }
+
+        .horario-btn:hover:not(:disabled),
+        .horario-btn.selecionado {
+            background: #2F5D62;
+            color: white;
+            border-color: #2F5D62;
+        }
+
+        .horario-btn:disabled {
+            cursor: not-allowed;
+            opacity: .55;
+        }
+
+        .horario-btn.ocupado {
+            background: #fbeaea;
+            border-color: #e5b5b5;
+            color: #a33;
+        }
+
+        .horario-btn.passado {
+            background: #f1f3f4;
+            color: #8a9ea3;
+        }
+
+        .legenda-horarios {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: .82rem;
+            color: #66787c;
+        }
+
+        .legenda-horarios .item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bola {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .bola.disponivel {
+            background: #28a745;
+        }
+
+        .bola.confirmado {
+            background: #dc3545;
+        }
+
+        .bola.passado {
+            background: #8a9ea3;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 22px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primario {
+            background: #2F5D62;
+            color: white;
+        }
+
+        .btn-primario:hover {
+            background: #24494d;
+        }
+
+        .btn-outline {
+            border: 2px solid #2F5D62;
+            color: #2F5D62;
+            background: white;
+        }
+
+        .btn-voltar {
+            background: #edf1f2;
+            color: #40575b;
+        }
+
+        .btn-success {
+            background: #198754;
+            color: white;
+        }
+
+        .info-reserva {
+            padding: 17px;
+            background: #fff8df;
+            border-left: 4px solid #C9A227;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .info-reserva i {
+            color: #C9A227;
+            font-size: 1.4rem;
+        }
+
+        .resumo-agendamento {
+            border: 1px solid #e5eaeb;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .resumo-agendamento .linha {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f1;
+        }
+
+        .resumo-agendamento .linha:last-child {
+            border-bottom: 0;
+        }
+
+        .rotulo {
+            font-weight: 700;
+            color: #2F5D62;
+        }
+
+        .valor {
+            text-align: right;
+        }
+
+        .badge-status {
+            background: #f0ad4e;
+            color: white;
+            padding: 5px 13px;
+            border-radius: 30px;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,.92);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-overlay.oculto {
+            display: none;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 4px solid #dce5e6;
+            border-top-color: #2F5D62;
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            max-width: 380px;
+            padding: 15px 18px;
+            background: #2F5D62;
+            color: white;
+            border-radius: 12px;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        }
+
+        .toast.visivel {
+            display: block;
+        }
+
+        .toast.erro {
+            background: #dc3545;
+        }
+
+        .toast.sucesso {
+            background: #198754;
+        }
+
+        .api-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 10px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #f0f4f4;
+            color: #607276;
+            font-size: .8rem;
+        }
+
+        .api-status.ok {
+            background: #e7f7ed;
+            color: #198754;
+        }
+
+        .api-status.erro {
+            background: #fbeaea;
+            color: #dc3545;
+        }
+
+        /* Cartões e superfícies consistentes em todas as etapas */
+        .passo-conteudo {
+            padding: 26px;
+            border: 1px solid #e7eeee;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdfd 100%);
+            box-shadow: 0 8px 26px rgba(34, 69, 73, .055);
+        }
+        .passo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #edf1f1;
+        }
+        .passo-title i { color: #C9A227; }
+        .form-group {
+            padding: 2px;
+        }
+        .tipo-btn, .servico-btn, .horario-btn, .opcao-consentimento,
+        .calendario, .resumo-agendamento, .endereco-completo {
+            box-shadow: 0 4px 14px rgba(34, 69, 73, .045);
+        }
+        .tipo-btn, .servico-btn, .opcao-consentimento {
+            position: relative;
+            border-width: 1.5px;
+            border-color: #e2eaea;
+            border-radius: 16px;
+            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .tipo-btn:hover, .servico-btn:hover, .opcao-consentimento:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(34, 69, 73, .09);
+        }
+        .tipo-btn.selecionado, .servico-btn.selecionado,
+        .opcao-consentimento.selecionada {
+            border-color: #2F5D62;
+            background: #f1f7f6;
+            box-shadow: 0 0 0 3px rgba(47, 93, 98, .09), 0 8px 20px rgba(34, 69, 73, .07);
+        }
+        .servicos-escolha { gap: 16px; }
+        .servico-btn {
+            min-height: 112px;
+            padding: 20px;
+            line-height: 1.45;
+        }
+        .servico-btn i { font-size: 1.1rem; }
+        .servico-descricao { line-height: 1.55; }
+        .calendario {
+            border-color: #e2eaea;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .calendario-dias button {
+            border-radius: 11px;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+        .calendario-dias button.disponivel:hover { transform: scale(1.06); }
+        .horarios-grid { gap: 12px; }
+        .horario-btn {
+            min-height: 48px;
+            border-radius: 12px;
+            border-width: 1.5px;
+        }
+        .endereco-completo {
+            border: 1px solid #e2eaea;
+            border-radius: 14px;
+        }
+        .info-reserva {
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(34, 69, 73, .04);
+        }
+        .resumo-agendamento {
+            padding: 22px;
+            border-color: #e2eaea;
+            border-radius: 16px;
+            background: #fff;
+        }
+        .resumo-agendamento .linha {
+            align-items: flex-start;
+            padding: 13px 0;
+        }
+        .rotulo { min-width: 110px; }
+        .form-actions .btn {
+            min-height: 48px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        input, textarea, .input-icon select {
+            border-radius: 12px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        input:focus, textarea:focus, .input-icon select:focus {
+            box-shadow: 0 0 0 3px rgba(47, 93, 98, .10);
+        }
+        @media(max-width: 768px) {
+            .passo-conteudo {
+                padding: 20px 15px;
+                border-radius: 16px;
+            }
+            .passo-title { font-size: 1.15rem; }
+            .tipo-btn { min-height: 145px; }
+            .servico-btn { min-height: 94px; }
+            .resumo-agendamento { padding: 16px; }
+            .resumo-agendamento .linha { gap: 5px; }
+            .rotulo { min-width: 0; }
+            .calendario { padding: 12px; }
+        }
+        @media(max-width: 420px) {
+            .passo-indicador { gap: 6px; }
+            .passo { padding: 7px 10px; font-size: .76rem; }
+            .passo .numero { width: 23px; height: 23px; }
+            .form-actions { gap: 9px; }
+        }
+
+        .consentimento-intro {
+            max-width: 680px;
+            margin: 0 auto 24px;
+            color: #5c7075;
+            line-height: 1.65;
+            text-align: center;
+        }
+        .consentimento-opcoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .opcao-consentimento {
+            min-height: 150px;
+            padding: 22px;
+            border: 2px solid #e5eaeb;
+            border-radius: 16px;
+            background: #fff;
+            color: #40575b;
+            text-align: left;
+            cursor: pointer;
+            transition: .2s;
+            font: inherit;
+        }
+        .opcao-consentimento:hover {
+            border-color: #9ab2b5;
+            background: #f8fbfa;
+        }
+        .opcao-consentimento.selecionada {
+            border-color: #2F5D62;
+            background: #f0f6f5;
+            box-shadow: 0 0 0 2px rgba(47,93,98,.08);
+        }
+        .opcao-consentimento i {
+            display: block;
+            margin-bottom: 12px;
+            color: #2F5D62;
+            font-size: 1.5rem;
+        }
+        .opcao-consentimento strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #2F5D62;
+        }
+        .opcao-consentimento small {
+            display: block;
+            color: #718287;
+            line-height: 1.5;
+        }
+        .consentimento-aviso {
+            max-width: 760px;
+            margin: 18px auto 0;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: #f4f7f7;
+            color: #607276;
+            font-size: .9rem;
+            line-height: 1.5;
+        }
+        @media(max-width: 600px) {
+            .consentimento-opcoes { grid-template-columns: 1fr; }
+            .opcao-consentimento { min-height: auto; }
+        }
+
+        @media(max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .form-row,
+            .tipo-atendimento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .servicos-escolha {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .resumo-agendamento .linha {
+                flex-direction: column;
+            }
+
+            .valor {
+                text-align: left;
+            }
+        }
+
+        /* =====================================================
+           IDENTIDADE VISUAL PREMIUM | CARTÕES DE AGENDAMENTO
+           ===================================================== */
+        body {
+            background:
+                radial-gradient(ellipse at 8% 4%, rgba(201,162,39,.12), transparent 28%),
+                radial-gradient(ellipse at 94% 18%, rgba(47,93,98,.12), transparent 30%),
+                #f1f5f4;
+        }
+        .container {
+            max-width: 1080px;
+            border: 1px solid rgba(47,93,98,.08);
+            box-shadow: 0 24px 70px rgba(25,55,58,.12);
+            overflow: hidden;
+        }
+        .header {
+            position: relative;
+            padding: 30px 24px 34px;
+            margin: -35px -35px 30px;
+            background: linear-gradient(125deg,#21494d 0%,#2f5d62 58%,#47777a 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .header:before, .header:after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .header:before { width: 270px; height: 270px; right: -75px; top: -175px; }
+        .header:after { width: 190px; height: 190px; right: 45px; bottom: -155px; }
+        .header-title { color: #fff; position: relative; z-index: 1; letter-spacing: -.7px; }
+        .header-title span { color: #f0d47d; }
+        .header-subtitle { color: rgba(255,255,255,.82); position: relative; z-index: 1; }
+        .passo-indicador {
+            gap: 8px;
+            padding: 10px;
+            margin: 0 0 30px;
+            border: 1px solid #e5ecea;
+            border-radius: 18px;
+            background: #f8fbfa;
+        }
+        .passo {
+            background: transparent;
+            color: #819294;
+            border: 1px solid transparent;
+            transition: .25s ease;
+        }
+        .passo.ativo {
+            color: #fff;
+            background: linear-gradient(135deg,#2f5d62,#21494d);
+            box-shadow: 0 6px 16px rgba(47,93,98,.22);
+        }
+        .passo.ativo .numero { background: rgba(255,255,255,.2); }
+        .passo-conteudo {
+            border: 1px solid #e2ebe8;
+            border-radius: 22px;
+            background: linear-gradient(145deg,#fff 0%,#fbfdfc 100%);
+            box-shadow: 0 14px 36px rgba(32,67,69,.075);
+        }
+        .passo-title {
+            color: #21494d;
+            font-size: 1.35rem;
+            letter-spacing: -.35px;
+            border-bottom: 1px solid #e8efec;
+        }
+        .passo-title i {
+            display: inline-grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            color: #9b7613;
+            background: linear-gradient(145deg,#fff8df,#f4e8b8);
+            box-shadow: inset 0 0 0 1px rgba(201,162,39,.2);
+        }
+        .tipo-btn, .servico-btn, .opcao-consentimento {
+            border: 1px solid #dce7e3;
+            background: linear-gradient(145deg,#fff 0%,#f8fbfa 100%);
+            box-shadow: 0 8px 22px rgba(35,69,69,.07);
+        }
+        .tipo-btn {
+            min-height: 190px;
+            position: relative;
+            overflow: hidden;
+        }
+        .tipo-btn:before, .servico-btn:before, .opcao-consentimento:before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            background: linear-gradient(180deg,#d9bd62,#a98522);
+            opacity: .65;
+        }
+        .tipo-btn i {
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 21px;
+            margin-bottom: 5px;
+            color: #fff;
+            background: linear-gradient(145deg,#3b7074,#21494d);
+            box-shadow: 0 9px 20px rgba(47,93,98,.23);
+        }
+        .tipo-btn span { font-size: 1.2rem; color: #21494d; }
+        .tipo-btn small { color: #667c7d; }
+        .tipo-btn:hover, .servico-btn:hover, .opcao-consentimento:hover {
+            transform: translateY(-4px);
+            border-color: #b99a43;
+            background: #fffdf6;
+            box-shadow: 0 16px 30px rgba(35,69,69,.13);
+        }
+        .tipo-btn.selecionado, .servico-btn.selecionado,
+        .opcao-consentimento.selecionada {
+            border: 2px solid #2f5d62;
+            background: linear-gradient(145deg,#f1f8f5,#e8f2ee);
+            box-shadow: 0 0 0 4px rgba(47,93,98,.10), 0 14px 28px rgba(35,69,69,.12);
+            transform: translateY(-2px);
+        }
+        .tipo-btn.selecionado:after, .servico-btn.selecionado:after,
+        .opcao-consentimento.selecionada:after {
+            content: "\\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            color: #fff;
+            background: #2f5d62;
+            font-size: 12px;
+        }
+        .servicos-escolha { gap: 18px; }
+        .servico-btn {
+            min-height: 138px;
+            position: relative;
+            overflow: hidden;
+            padding: 24px 22px 22px 27px;
+            border-radius: 18px;
+            color: #21494d;
+            font-size: 1.04rem;
+            box-shadow: 0 8px 22px rgba(35,69,69,.07);
+        }
+        .servico-btn i {
+            display: inline-grid;
+            place-items: center;
+            width: 39px;
+            height: 39px;
+            margin: 0 10px 12px 0;
+            border-radius: 12px;
+            color: #967315;
+            background: #fbf2d8;
+            vertical-align: middle;
+        }
+        .servico-descricao {
+            color: #647a79;
+            font-size: .88rem;
+            padding-left: 2px;
+        }
+        .calendario {
+            border: 1px solid #dce7e3;
+            border-radius: 20px;
+            padding: 20px;
+            background: linear-gradient(145deg,#fff,#f8fbfa);
+            box-shadow: 0 9px 24px rgba(35,69,69,.07);
+        }
+        .calendario-topo strong { font-family: 'Poppins',sans-serif; font-size: 1.05rem; color: #21494d; }
+        .cal-nav {
+            width: 40px; height: 40px; border-radius: 13px;
+            border: 1px solid #dce7e3; background: #fff;
+            box-shadow: 0 4px 10px rgba(35,69,69,.06);
+            transition: .2s ease;
+        }
+        .cal-nav:hover:not(:disabled) { color: #fff; background: #2f5d62; transform: translateY(-2px); }
+        .calendario-semana { color: #718785; padding-bottom: 5px; }
+        .calendario-dias { gap: 7px; }
+        .calendario-dias button {
+            border-radius: 12px;
+            background: #f0f5f2;
+            color: #345b59;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+        .calendario-dias button.disponivel {
+            background: #e8f2ed;
+            box-shadow: inset 0 0 0 1px #d4e5dc;
+        }
+        .calendario-dias button.disponivel:hover {
+            color: #fff; background: #527d70;
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 6px 13px rgba(47,93,98,.2);
+        }
+        .calendario-dias button.selecionado {
+            color: #fff;
+            background: linear-gradient(145deg,#3b7074,#21494d);
+            border-color: #21494d;
+            box-shadow: 0 6px 14px rgba(47,93,98,.25);
+        }
+        .calendario-dias button.hoje { box-shadow: inset 0 0 0 2px #c9a227; }
+        .horarios-grid { gap: 12px; }
+        .horario-btn {
+            position: relative;
+            min-height: 54px;
+            border: 1px solid #d8e5df;
+            border-radius: 14px;
+            color: #2f5d62;
+            background: linear-gradient(145deg,#fff,#f3f8f5);
+            box-shadow: 0 5px 13px rgba(35,69,69,.06);
+            transition: .2s ease;
+        }
+        .horario-btn:hover:not(:disabled) {
+            color: #fff;
+            background: #527d70;
+            border-color: #527d70;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 17px rgba(47,93,98,.18);
+        }
+        .horario-btn.selecionado {
+            color: #fff;
+            background: linear-gradient(135deg,#2f5d62,#21494d);
+            border-color: #21494d;
+            box-shadow: 0 0 0 3px rgba(47,93,98,.12),0 8px 17px rgba(47,93,98,.2);
+        }
+        .opcao-consentimento {
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+            padding: 26px 25px 24px 30px;
+            border-radius: 19px;
+            box-shadow: 0 8px 22px rgba(35,69,69,.07);
+        }
+        .opcao-consentimento i {
+            display: grid;
+            place-items: center;
+            width: 54px; height: 54px;
+            border-radius: 17px;
+            color: #987719;
+            background: linear-gradient(145deg,#fff7dc,#f3e6b7);
+            box-shadow: inset 0 0 0 1px rgba(201,162,39,.18);
+            font-size: 1.45rem;
+        }
+        .opcao-consentimento strong { color: #21494d; font-size: 1.02rem; }
+        .opcao-consentimento small { color: #647a79; font-size: .88rem; }
+        .resumo-agendamento {
+            border: 1px solid #dce7e3;
+            background: linear-gradient(145deg,#fff,#f8fbfa);
+            box-shadow: 0 8px 22px rgba(35,69,69,.06);
+        }
+        .resumo-agendamento .linha { border-color: #e8efec; }
+        .rotulo { color: #456b66; }
+        .info-reserva {
+            border: 1px solid #f0dfaa;
+            background: linear-gradient(110deg,#fff8e5,#fffdf7);
+            box-shadow: 0 7px 18px rgba(153,119,27,.07);
+        }
+        input, textarea, .input-icon select {
+            border: 1.5px solid #dce7e3;
+            background: #fbfdfc;
+            box-shadow: 0 3px 10px rgba(35,69,69,.025);
+        }
+        input:focus, textarea:focus, .input-icon select:focus {
+            border-color: #648b7e;
+            box-shadow: 0 0 0 4px rgba(82,125,112,.12);
+        }
+        .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(35,69,69,.14); }
+        .btn-primario, .btn-success {
+            background: linear-gradient(135deg,#376b6f,#21494d);
+            box-shadow: 0 7px 16px rgba(47,93,98,.18);
+        }
+        .btn-success { background: linear-gradient(135deg,#3e806d,#28634f); }
+        .endereco-completo {
+            border: 1px solid #dce7e3;
+            background: linear-gradient(145deg,#f4f9f6,#fff);
+        }
+        .consentimento-aviso {
+            border: 1px solid #e4ece8;
+            background: #f5f9f6;
+        }
+        .passo-conteudo, .tipo-btn, .servico-btn, .opcao-consentimento,
+        .calendario, .resumo-agendamento { animation: cardIn .45s ease both; }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button:focus-visible, a:focus-visible {
+            outline: 3px solid rgba(201,162,39,.65);
+            outline-offset: 3px;
+        }
+        @media(max-width:768px) {
+            .header { margin: -20px -15px 24px; padding: 26px 16px 28px; }
+            .passo-indicador { padding: 7px; }
+            .passo { border-radius: 12px; }
+            .tipo-btn { min-height: 170px; }
+            .servico-btn { min-height: 120px; }
+            .opcao-consentimento { min-height: 150px; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
+    
+/* ============================================================
+   IDENTIDADE VISUAL PREMIUM LEVITÀ
+   Camada final de acabamento dos cartões e seleções
+   ============================================================ */
+.passo-conteudo {
+  border: 1px solid #d7e5df;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff 0%, #f5faf7 100%);
+  box-shadow: 0 18px 48px rgba(25, 64, 62, .11), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.passo-conteudo h2, .passo-conteudo h3 {
+  color: #183f40;
+  letter-spacing: -.025em;
+}
+.tipo-btn, .servico-btn, .opcao-consentimento {
+  border: 1px solid #cfdfd8;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #ffffff 0%, #f2f8f4 100%);
+  color: #21494a;
+  box-shadow: 0 9px 24px rgba(29, 67, 63, .09);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease;
+}
+.tipo-btn:hover, .servico-btn:hover, .opcao-consentimento:hover {
+  transform: translateY(-5px);
+  border-color: #b49336;
+  background: linear-gradient(145deg, #fffefa 0%, #f8f2df 100%);
+  box-shadow: 0 18px 34px rgba(29, 67, 63, .15);
+}
+.tipo-btn:focus-visible, .servico-btn:focus-visible, .opcao-consentimento:focus-visible,
+.horario-btn:focus-visible, .calendario-dias button:focus-visible {
+  outline: 3px solid rgba(201, 162, 39, .55);
+  outline-offset: 3px;
+}
+.tipo-btn i {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(145deg, #3d7775, #173f42);
+  box-shadow: 0 11px 24px rgba(31, 83, 78, .26);
+}
+.tipo-btn span, .servico-btn { color: #183f40; }
+.tipo-btn small, .servico-btn small, .opcao-consentimento small { color: #607775; }
+.servico-btn {
+  min-height: 142px;
+  padding: 24px;
+  border-radius: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: linear-gradient(145deg, #ffffff 0%, #f1f7f3 100%);
+}
+.servico-btn i {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #84630d;
+  background: linear-gradient(145deg, #fff6d9, #ead99e);
+  box-shadow: inset 0 0 0 1px rgba(173, 137, 35, .2);
+}
+.tipo-btn.selecionado, .servico-btn.selecionado,
+.opcao-consentimento.selecionada {
+  border: 2px solid #b18b25;
+  color: #173f40;
+  background: linear-gradient(145deg, #edf7f1 0%, #e0eee6 100%);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, .18), 0 16px 32px rgba(25, 64, 62, .16);
+  transform: translateY(-3px);
+}
+.tipo-btn.selecionado i {
+  color: #fff;
+  background: linear-gradient(145deg, #c5a344, #98751d);
+}
+.opcao-consentimento {
+  min-height: 176px;
+  padding: 26px;
+}
+.opcao-consentimento i {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #80600e;
+  background: linear-gradient(145deg, #fff6d9, #ead99e);
+}
+.opcao-consentimento strong { color: #183f40; }
+.horario-btn {
+  min-height: 56px;
+  border: 1px solid #cbded5;
+  border-radius: 15px;
+  color: #21494a;
+  background: linear-gradient(145deg, #ffffff, #edf5f0);
+  box-shadow: 0 6px 16px rgba(29, 67, 63, .08);
+  font-weight: 800;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.horario-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  color: #fff;
+  border-color: #315f5d;
+  background: linear-gradient(135deg, #477b73, #21494a);
+  box-shadow: 0 11px 22px rgba(29, 67, 63, .2);
+}
+.horario-btn.selecionado {
+  color: #fff;
+  border-color: #9b781e;
+  background: linear-gradient(135deg, #315f5d, #173f40);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, .24), 0 10px 22px rgba(29, 67, 63, .2);
+}
+.calendario, .resumo-agendamento, .endereco-completo {
+  border: 1px solid #d5e3dc;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #f5f9f6);
+  box-shadow: 0 12px 28px rgba(29, 67, 63, .08);
+}
+.resumo-agendamento .linha { border-color: #e1ebe5; }
+.resumo-agendamento .rotulo { color: #6a8079; }
+.resumo-agendamento .valor { color: #183f40; font-weight: 650; }
+.calendario-dias button.disponivel {
+  border-radius: 12px;
+  border: 1px solid #d2e1d8;
+  background: #f0f7f2;
+  color: #21494a;
+  font-weight: 700;
+  transition: .2s ease;
+}
+.calendario-dias button.disponivel:hover {
+  border-color: #b18b25;
+  background: #fbf4df;
+  transform: translateY(-2px);
+}
+.calendario-dias button.selecionado {
+  color: #fff;
+  border-color: #21494a;
+  background: linear-gradient(135deg, #315f5d, #173f40);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, .2);
+}
+@media (max-width: 600px) {
+  .passo-conteudo { padding: 19px 14px; border-radius: 19px; }
+  .tipo-btn { min-height: 158px; }
+  .servico-btn { min-height: 112px; padding: 19px; }
+  .opcao-consentimento { min-height: 140px; padding: 20px; }
+  .horario-btn { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tipo-btn, .servico-btn, .opcao-consentimento, .horario-btn,
+  .calendario-dias button { transition: none !important; }
+}
+
+/* REFORÇO VISUAL PREMIUM: SERVIÇOS, CALENDÁRIO E HORÁRIOS */
+.servico-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:150px;padding:22px 24px 22px 28px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #cbded4;border-radius:20px;background:radial-gradient(circle at 100% 0%,rgba(218,190,111,.22),transparent 42%),linear-gradient(135deg,#fff,#f0f7f2);box-shadow:0 10px 25px rgba(25,64,62,.10),inset 0 1px 0 #fff;text-align:left}
+.servico-btn:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,#e2c66e,#a98522)}
+.servico-btn:after{content:"SELECIONAR";position:absolute;right:17px;bottom:15px;padding:6px 10px;border-radius:999px;color:#826317;background:rgba(229,203,130,.23);font-size:.65rem;font-weight:800;letter-spacing:.09em;transition:.2s}
+.servico-btn i{width:46px;height:46px;margin:0;flex:0 0 46px;display:grid;place-items:center;border-radius:15px;color:#fff;background:linear-gradient(145deg,#c7a746,#96731d);box-shadow:0 7px 16px rgba(153,119,27,.25);font-size:1.15rem}
+.servico-btn:hover{transform:translateY(-5px) scale(1.01);border-color:#b18b25;background:radial-gradient(circle at 100% 0%,rgba(218,190,111,.34),transparent 45%),linear-gradient(135deg,#fffefa,#f7f0dc);box-shadow:0 18px 35px rgba(25,64,62,.16)}
+.servico-btn:hover:after{color:#fff;background:#315f5d}
+.servico-btn.selecionado{border:2px solid #b18b25;background:radial-gradient(circle at 100% 0%,rgba(218,190,111,.32),transparent 45%),linear-gradient(135deg,#eaf5ed,#dcece2);box-shadow:0 0 0 4px rgba(201,162,39,.19),0 16px 32px rgba(25,64,62,.17);transform:translateY(-3px)}
+.servico-btn.selecionado:after{content:"✓ SELECIONADO";color:#fff;background:linear-gradient(135deg,#315f5d,#173f40);opacity:1}
+.calendario{max-width:100%;padding:20px;border:1px solid #cbded4;border-radius:22px;background:radial-gradient(circle at 100% 0%,rgba(218,190,111,.17),transparent 38%),linear-gradient(145deg,#fff,#f3f8f4);box-shadow:0 14px 32px rgba(25,64,62,.10)}
+.calendario-topo{padding:5px 2px 14px;border-bottom:1px solid #e2ebe5}
+.calendario-topo strong{color:#173f40;font-size:1.12rem;font-weight:800}
+.cal-nav{width:42px;height:42px;border:1px solid #d5e1d9;border-radius:13px;color:#21494a;background:#fff;box-shadow:0 4px 12px rgba(25,64,62,.07);transition:.2s}
+.cal-nav:hover:not(:disabled){color:#fff;border-color:#315f5d;background:#315f5d;transform:translateY(-2px)}
+.calendario-semana{padding:12px 0 7px;color:#668078;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.calendario-dias{gap:7px}
+.calendario-dias button{min-height:48px;border:1px solid transparent;border-radius:13px;color:#315d58;background:#eaf2ed;font-weight:800;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.calendario-dias button.disponivel{border-color:#c7dbcf;color:#1e5148;background:linear-gradient(145deg,#f4faf5,#e1efe5);box-shadow:inset 0 -2px 0 rgba(48,103,82,.07)}
+.calendario-dias button.disponivel:hover{border-color:#b18b25;color:#173f40;background:linear-gradient(145deg,#fff9e8,#f2e5bd);box-shadow:0 7px 15px rgba(153,119,27,.15);transform:translateY(-2px)}
+.calendario-dias button.selecionado{border:2px solid #b18b25;color:#fff;background:linear-gradient(145deg,#3b7771,#173f40);box-shadow:0 0 0 3px rgba(201,162,39,.24),0 8px 17px rgba(25,64,62,.22);transform:translateY(-2px)}
+.calendario-dias button.hoje:not(.selecionado){box-shadow:inset 0 0 0 2px #c9a227}
+.calendario-dias button:disabled{border-color:#edf1ee;color:#b9c6c0;background:#f2f5f3;opacity:.78}
+.calendario-ajuda{margin-top:15px;padding:11px 13px;border-radius:12px;color:#58736b;background:#eaf2ed;font-size:.8rem}
+.horarios-grid{gap:13px}
+.horario-btn{min-height:58px;border:1px solid #cbded4;border-radius:15px;color:#21494a;background:linear-gradient(145deg,#fff,#eaf3ed);box-shadow:0 7px 16px rgba(25,64,62,.09);font-size:1rem;font-weight:800}
+.horario-btn.selecionado{border:2px solid #b18b25;color:#fff;background:linear-gradient(135deg,#3b7771,#173f40);box-shadow:0 0 0 3px rgba(201,162,39,.23),0 10px 22px rgba(25,64,62,.2)}
+.horario-btn.ocupado,.horario-btn.passado{box-shadow:none;filter:saturate(.55)}
+.legenda-horarios{padding:12px 14px;border:1px solid #e0eae3;border-radius:13px;background:#f7faf7}
+@media(max-width:600px){.servico-btn{min-height:128px;padding:18px 18px 18px 22px}.servico-btn:after{right:11px;bottom:11px;font-size:.58rem}.calendario{padding:14px}.calendario-dias{gap:4px}.calendario-dias button{min-height:39px;border-radius:10px}.horario-btn{min-height:52px}}
+</style>
+
+
+
+</head>
+
+<body>
+
+<div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-text">Carregando agenda...</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+    <div class="header">
+        <h1 class="header-title">Agende seu <span>atendimento</span></h1>
+        <p class="header-subtitle">
+            Escolha o serviço, a data e o horário mais conveniente para você.
+        </p>
+</div>
+
+    <div class="passo-indicador">
+
+        <div class="passo ativo" data-passo="1">
+            <span class="numero">1</span>
+            <i class="fas fa-user"></i>
+            Seus dados
+        </div>
+
+        <div class="passo" data-passo="2">
+            <span class="numero">2</span>
+            <i class="fas fa-map-marker-alt"></i>
+            Atendimento
+        </div>
+
+        <div class="passo" data-passo="3">
+            <span class="numero">3</span>
+            <i class="fas fa-spa"></i>
+            Serviço
+        </div>
+
+        <div class="passo" data-passo="4">
+            <span class="numero">4</span>
+            <i class="fas fa-calendar-alt"></i>
+            Data/Hora
+        </div>
+
+        <div class="passo" data-passo="5">
+            <span class="numero">5</span>
+            <i class="fas fa-clipboard-check"></i>
+            Revisão
+        </div>
+
+        <div class="passo" data-passo="6">
+            <span class="numero">6</span>
+            <i class="fas fa-calendar-plus"></i>
+            Agenda
+        </div>
+
+    </div>
+
+    <!-- PASSO 1 -->
+    <div class="passo-conteudo ativo" id="passo-1">
+
+        <h3 class="passo-title">
+            <i class="fas fa-user-circle"></i>
+            Seus dados
+        </h3>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>
+                    Nome completo <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="input-icon">
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Digite seu nome completo">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Telefone <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="input-icon">
+                    <input
+                        type="tel"
+                        id="telefone"
+                        placeholder="(11) 99999-9999">
+                    <i class="fas fa-phone"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                E-mail <span class="obrigatorio">*</span>
+            </label>
+
+            <div class="input-icon">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail">
+                <i class="fas fa-envelope"></i>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="index.html" class="btn btn-outline">
+                <i class="fas fa-home"></i>
+                Início
+            </a>
+
+            <button
+                type="button"
+                class="btn btn-primario"
+                onclick="proximoPasso(2)">
+                Próximo
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PASSO 2 -->
+    <div class="passo-conteudo" id="passo-2">
+
+        <h3 class="passo-title">
+            <i class="fas fa-map-marker-alt"></i>
+            Tipo de Atendimento
+        </h3>
+
+        <p style="color:#4a5f64;margin-bottom:18px;">
+            Escolha como deseja ser atendido:
+        </p>
+
+        <div class="tipo-atendimento-grid">
+
+            <button
+                type="button"
+                class="tipo-btn"
+                data-tipo="domicilio">
+
+                <i class="fas fa-home"></i>
+
+                <span>Domiciliar</span>
+
+                <small>
+                    <i class="fas fa-arrow-right"></i>
+                    Renata vai até você
+                </small>
+
+            </button>
+
+        </div>
+
+        <div id="endereco-domicilio" style="display:none;margin-top:20px;">
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fas fa-home"></i>
+                    Endereço para atendimento
+                    <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="cep-busca-group">
+
+                    <div class="form-group">
+
+                        <div class="input-icon">
+
+                            <input
+                                type="text"
+                                id="cep"
+                                placeholder="Digite seu CEP"
+                                maxlength="9">
+
+                            <i class="fas fa-search-location"></i>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-primario"
+                        onclick="buscarCEP()">
+
+                        <i class="fas fa-search"></i>
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="endereco-completo" id="endereco-completo">
+
+                <p>
+                    <span class="label">Logradouro:</span>
+                    <span id="end-logradouro">-</span>
+                </p>
+
+                <p>
+                    <span class="label">Bairro:</span>
+                    <span id="end-bairro">-</span>
+                </p>
+
+                <p>
+                    <span class="label">Cidade:</span>
+                    <span id="end-cidade">-</span>
+                </p>
+
+                <p>
+                    <span class="label">Estado:</span>
+                    <span id="end-uf">-</span>
+                </p>
+
+                <div class="form-row" style="margin-top:15px;">
+
+                    <div class="form-group">
+                        <label>Número *</label>
+                        <input
+                            type="text"
+                            id="numero-endereco"
+                            placeholder="Número"
+                            style="padding-left:15px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Complemento</label>
+                        <input
+                            type="text"
+                            id="complemento-endereco"
+                            placeholder="Apartamento, casa..."
+                            style="padding-left:15px;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="btn btn-voltar"
+                onclick="passoAnterior(1)">
+
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primario"
+                onclick="proximoPasso(3)">
+
+                Próximo
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PASSO 3 -->
+    <div class="passo-conteudo" id="passo-3">
+
+        <h3 class="passo-title">
+            <i class="fas fa-spa"></i>
+            Escolha o serviço
+        </h3>
+
+        <p style="color:#4a5f64;margin-bottom:18px;">
+            Selecione o serviço desejado:
+        </p>
+
+        <div
+            class="servicos-escolha"
+            id="servicos-escolha">
+
+            <p style="grid-column:1/-1;text-align:center;">
+                Carregando serviços...
+            </p>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="btn btn-voltar"
+                onclick="passoAnterior(2)">
+
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primario"
+                onclick="proximoPasso(4)">
+
+                Próximo
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PASSO 4 -->
+    <div class="passo-conteudo" id="passo-4">
+
+        <h3 class="passo-title">
+            <i class="fas fa-calendar-alt"></i>
+            Escolha data e horário
+        </h3>
+
+        <div class="form-row agenda-layout">
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Data do atendimento <span class="obrigatorio">*</span></label>
+                <div class="calendario" id="calendario-agendamento" aria-label="Calendário de agendamento">
+                    <div class="calendario-topo">
+                        <button type="button" id="mes-anterior" class="cal-nav" aria-label="Mês anterior"><i class="fas fa-chevron-left"></i></button>
+                        <strong id="mes-calendario">Carregando agenda...</strong>
+                        <button type="button" id="mes-proximo" class="cal-nav" aria-label="Próximo mês"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendario-semana" aria-hidden="true">
+                        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                    </div>
+                    <div class="calendario-dias" id="calendario-dias"></div>
+                    <p class="calendario-ajuda">Os dias habilitados seguem os dias de atendimento configurados na agenda.</p>
+                </div>
+                <small id="data-selecionada" style="display:block;margin-top:8px;color:#666;"></small>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> Horários disponíveis <span class="obrigatorio">*</span></label>
+                <div class="horarios-grid" id="horarios-grid">
+                    <p style="grid-column:1/-1;text-align:center;padding:20px;">Selecione uma data no calendário.</p>
+                </div>
+                <div class="legenda-horarios">
+                    <span class="item"><span class="bola disponivel"></span> Disponível</span>
+                    <span class="item"><span class="bola passado"></span> Indisponível ou já passou</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="btn btn-voltar"
+                onclick="passoAnterior(3)">
+
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primario"
+                onclick="proximoPasso(5)">
+
+                Revisar Agendamento
+                <i class="fas fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PASSO 5 -->
+    <div class="passo-conteudo" id="passo-5">
+
+        <h3 class="passo-title">
+            <i class="fas fa-clipboard-check"></i>
+            Revise seu agendamento
+        </h3>
+
+        <div class="info-reserva">
+            <i class="fas fa-clock"></i>
+            <div>
+                <strong>Confira os dados antes de concluir</strong>
+                <p style="margin:4px 0 0;">
+                    Verifique se o serviço, a data, o horário e seus dados estão corretos.
+                </p>
+            </div>
+        </div>
+
+        <div class="resumo-agendamento" id="resumo-agendamento"></div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-voltar" onclick="passoAnterior(4)">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </button>
+            <button type="button" class="btn btn-primario" onclick="proximoPasso(6)">
+                Continuar
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- PASSO 6: CONSENTIMENTO GOOGLE CALENDAR -->
+    <div class="passo-conteudo" id="passo-6">
+
+        <h3 class="passo-title" style="text-align:center;">
+            <i class="fas fa-calendar-plus"></i>
+            Deseja adicionar este atendimento à sua agenda?
+        </h3>
+
+        <p class="consentimento-intro">
+            Você pode receber um convite do Google Calendar no endereço
+            <strong id="email-convite"></strong> para incluir seu atendimento da Levità na sua agenda.
+            Escolha uma das opções abaixo.
+        </p>
+
+        <div class="consentimento-opcoes">
+            <button type="button" class="opcao-consentimento" id="consentimento-sim"
+                    aria-pressed="false" onclick="definirConsentimentoAgenda(true)">
+                <i class="fas fa-calendar-check"></i>
+                <strong>Sim, quero receber o convite</strong>
+                <small>Enviaremos um convite para seu e-mail. O evento só entra na sua agenda pessoal quando você aceitar.</small>
+            </button>
+
+            <button type="button" class="opcao-consentimento" id="consentimento-nao"
+                    aria-pressed="false" onclick="definirConsentimentoAgenda(false)">
+                <i class="fas fa-calendar-minus"></i>
+                <strong>Não, obrigado</strong>
+                <small>Seu agendamento será concluído normalmente, sem envio de convite para a agenda.</small>
+            </button>
+        </div>
+
+        <div class="consentimento-aviso">
+            <i class="fas fa-lock"></i>
+            Sua escolha é opcional. O agendamento será confirmado mesmo que você não queira receber o convite.
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-voltar" onclick="passoAnterior(5)">
+                <i class="fas fa-arrow-left"></i>
+                Voltar à revisão
+            </button>
+            <button type="button" class="btn btn-success" id="btn-confirmar"
+                    onclick="confirmarAgendamento()">
+                <i class="fas fa-check"></i>
+                Concluir agendamento
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script src="api-config.js"></script>
+<script>
+/* ============================================================
+   LEVITÀ PODÓLOGIA | AGENDAMENTO
+   API: LEVITA-ADMIN-24-2026-12-08
+   ============================================================ */
+
+const GOOGLE_APPS_SCRIPT_URL = window.LEVITA_API_URL;
+const API_CEP_URL = 'https://viacep.com.br/ws/';
+const API_TIMEOUT = 20000;
+const CACHE_KEY = 'levita_config_v4';
+const CACHE_TTL = 10 * 60 * 1000;
+
+const DIAS_SEMANA = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+let CONFIG = { dias: [], horarios: [], servicos: [], diasAtivos: [], horariosAtivos: [] };
+let agendamento = {
+    id:'', data:'', horario:'', nome:'', telefone:'', email:'',
+    tipo:'domicilio', servico:'', endereco:'', numero:'', complemento:'',
+    cep:'', logradouro:'', bairro:'', cidade:'', uf:'', status:''
+};
+let requestDisponibilidade = 0;
+
+/* Diagnósticos internos desativados na interface pública. */
+function addLog() {}
+function limparLog() {}
+function logJSON() {}
+
+function escapeHTML(valor) {
+    return String(valor ?? '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+}
+
+function normalizarTexto(valor) {
+    return String(valor ?? '').trim();
+}
+
+function normalizarComparacao(valor) {
+    return normalizarTexto(valor)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'')
+        .toLowerCase();
+}
+
+function ativo(valor) {
+    const v = normalizarComparacao(valor);
+    return ['sim','true','ativo','1'].includes(v);
+}
+
+function normalizarHora(valor) {
+    const texto = normalizarTexto(valor);
+    const m = texto.match(/(\d{1,2}):(\d{2})/);
+    return m ? String(m[1]).padStart(2,'0') + ':' + m[2] : texto.substring(0,5);
+}
+
+function normalizarData(valor) {
+    const texto = normalizarTexto(valor);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(texto)) return texto;
+    const m = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? m[3]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0') : texto.substring(0,10);
+}
+
+function mostrarToast(msg, tipo='info') {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast visivel ' + tipo;
+    setTimeout(() => el.classList.remove('visivel'), 4500);
+}
+
+function mostrarLoading(msg='Carregando...') {
+    const overlay=document.getElementById('loading-overlay');
+    const texto=document.getElementById('loading-text');
+    if(texto) texto.textContent=msg;
+    if(overlay) overlay.classList.remove('oculto');
+}
+
+function esconderLoading() {
+    const overlay=document.getElementById('loading-overlay');
+    if(overlay) overlay.classList.add('oculto');
+}
+
+function statusAPI(ok, texto) {
+    const el=document.getElementById('api-status');
+    if(!el)return;
+    el.className='api-status '+(ok?'ok':'erro');
+    el.innerHTML='<i class="fas fa-circle"></i><span>'+escapeHTML(texto)+'</span>';
+}
+
+/* ============================================================
+   API
+   ============================================================ */
+async function apiGet(acao, parametros={}) {
+    const url = new URL(GOOGLE_APPS_SCRIPT_URL);
+    url.searchParams.set('acao', acao);
+
+    Object.entries(parametros).forEach(([chave,valor]) => {
+        url.searchParams.set(chave, String(valor));
+    });
+
+    addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    addLog('📡 INICIANDO GET');
+    addLog('➡️ Ação: ' + acao);
+    addLog('➡️ URL: ' + url.toString());
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), API_TIMEOUT);
+
+    try {
+        const response = await fetch(url.toString(), {
+            method:'GET',
+            cache:'no-store',
+            signal:controller.signal
+        });
+
+        addLog('📥 HTTP STATUS: ' + response.status);
+
+        const texto = await response.text();
+        addLog('📥 RESPOSTA BRUTA (' + texto.length + ' caracteres):');
+        addLog(texto.substring(0,1500));
+
+        let dados;
+        try {
+            dados=JSON.parse(texto);
+        } catch(e) {
+            addLog('❌ Não foi possível converter a resposta para JSON.', 'erro');
+            throw new Error('A API retornou conteúdo que não é JSON.');
+        }
+
+        logJSON('🧩 JSON PARSED', dados);
+
+        if(!response.ok) {
+            throw new Error('HTTP '+response.status);
+        }
+
+        if(dados.sucesso===false) {
+            throw new Error(dados.erro || dados.mensagem || 'A API retornou sucesso=false.');
+        }
+
+        addLog('✅ GET '+acao+' concluído com sucesso.', 'sucesso');
+        return dados;
+
+    } catch(e) {
+        addLog('❌ ERRO GET '+acao+': '+(e.message || e), 'erro');
+        if(e.name==='AbortError') {
+            addLog('⏱️ A requisição excedeu '+API_TIMEOUT/1000+' segundos.', 'erro');
+        }
+        throw e;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function apiPost(acao, dados) {
+    const payload={...dados,acao};
+
+    addLog('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    addLog('📡 INICIANDO POST');
+    addLog('➡️ Ação: '+acao);
+    logJSON('➡️ Payload',payload);
+
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),API_TIMEOUT);
+
+    try {
+        const response=await fetch(GOOGLE_APPS_SCRIPT_URL,{
+            method:'POST',
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify(payload),
+            signal:controller.signal
+        });
+
+        const texto=await response.text();
+        addLog('📥 POST HTTP STATUS: '+response.status);
+        addLog('📥 POST RESPOSTA: '+texto.substring(0,1500));
+
+        let resposta;
+        try{resposta=JSON.parse(texto);}
+        catch(e){throw new Error('A API não retornou JSON no POST.');}
+
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        if(resposta.sucesso===false)throw new Error(resposta.erro||resposta.mensagem||'A API recusou o agendamento.');
+
+        addLog('✅ POST concluído com sucesso.','sucesso');
+        return resposta;
+    } catch(e) {
+        addLog('❌ ERRO POST: '+(e.message||e),'erro');
+        throw e;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/* ============================================================
+   CONFIGURAÇÃO
+   ============================================================ */
+function lerCache() {
+    try {
+        const bruto=localStorage.getItem(CACHE_KEY);
+        if(!bruto)return null;
+        const cache=JSON.parse(bruto);
+        if(Date.now()-cache.timestamp>CACHE_TTL)return null;
+        return cache.dados;
+    } catch(e){return null;}
+}
+
+function salvarCache(dados) {
+    try {
+        localStorage.setItem(CACHE_KEY,JSON.stringify({
+            timestamp:Date.now(),dados
+        }));
+    } catch(e){}
+}
+
+function limparCache() {
+    try{localStorage.removeItem(CACHE_KEY);}catch(e){}
+}
+
+async function carregarConfiguracoes() {
+    addLog('🚀 PÁGINA DE AGENDAMENTO INICIADA.');
+    addLog('🔗 API: '+GOOGLE_APPS_SCRIPT_URL);
+    mostrarLoading('Carregando serviços e horários...');
+
+    try {
+        let dados=lerCache();
+
+        if(dados) {
+            addLog('⚡ Configuração encontrada no cache local.');
+        } else {
+            addLog('🌐 Consultando endpoint único: configuracao');
+            dados=await apiGet('configuracao');
+            salvarCache(dados);
+        }
+
+        if(!dados || dados.sucesso!==true) {
+            throw new Error('Resposta inválida do endpoint configuracao.');
+        }
+
+        CONFIG.dias=Array.isArray(dados.dias)?dados.dias:[];
+        CONFIG.horarios=Array.isArray(dados.horarios)?dados.horarios:[];
+        CONFIG.servicos=Array.isArray(dados.servicos)?dados.servicos:[];
+
+        addLog('📅 Dias recebidos: '+CONFIG.dias.length);
+        logJSON('📅 DIAS',CONFIG.dias);
+
+        addLog('🕐 Horários recebidos: '+CONFIG.horarios.length);
+        logJSON('🕐 HORÁRIOS',CONFIG.horarios);
+
+        addLog('💆 Serviços recebidos: '+CONFIG.servicos.length);
+        logJSON('💆 SERVIÇOS',CONFIG.servicos);
+
+        prepararDias();
+        prepararHorarios();
+        renderizarServicos();
+        configurarData();
+
+        statusAPI(true,'Agenda conectada');
+        esconderLoading();
+        addLog('🎉 CONFIGURAÇÃO CARREGADA COM SUCESSO.','sucesso');
+
+    } catch(e) {
+        esconderLoading();
+        statusAPI(false,'Erro na agenda');
+        addLog('💥 FALHA NO CARREGAMENTO: '+(e.message||e),'erro');
+        mostrarToast('Não foi possível carregar a agenda. Tente novamente em instantes.','erro');
+    }
+}
+
+function prepararDias() {
+    CONFIG.diasAtivos=[];
+
+    CONFIG.dias.forEach((item,index)=>{
+        const nome=normalizarTexto(item?.dia||item?.Dia||item?.nome||'');
+        const ativoItem=ativo(item?.ativo??item?.Ativo??item?.status);
+
+        addLog('📅 Dia ['+index+']: '+nome+' | ativo='+ativoItem);
+
+        if(ativoItem)CONFIG.diasAtivos.push(normalizarDia(nome));
+    });
+
+    addLog('📅 Dias ativos finais: '+JSON.stringify(CONFIG.diasAtivos));
+}
+
+function normalizarDia(nome) {
+    const mapa={
+        'segunda':'Segunda-feira','segunda-feira':'Segunda-feira',
+        'terca':'Terça-feira','terca-feira':'Terça-feira',
+        'quarta':'Quarta-feira','quarta-feira':'Quarta-feira',
+        'quinta':'Quinta-feira','quinta-feira':'Quinta-feira',
+        'sexta':'Sexta-feira','sexta-feira':'Sexta-feira',
+        'sabado':'Sábado','domingo':'Domingo'
+    };
+    return mapa[normalizarComparacao(nome)]||nome;
+}
+
+function prepararHorarios() {
+    CONFIG.horariosAtivos=[];
+
+    CONFIG.horarios.forEach((item,index)=>{
+        const hora=normalizarHora(item?.hora||item?.Hora||item?.horario||'');
+        const ativoItem=ativo(item?.ativo??item?.Ativo??item?.status);
+
+        addLog('🕐 Horário ['+index+']: '+hora+' | ativo='+ativoItem);
+
+        if(ativoItem&&hora)CONFIG.horariosAtivos.push(hora);
+    });
+
+    CONFIG.horariosAtivos=[...new Set(CONFIG.horariosAtivos)].sort();
+    addLog('🕐 Horários ativos finais: '+JSON.stringify(CONFIG.horariosAtivos));
+}
+
+function renderizarServicos() {
+    addLog('🎨 RENDERIZANDO SERVIÇOS...');
+
+    const container=document.getElementById('servicos-escolha');
+
+    if(!container) {
+        addLog('❌ ERRO: elemento #servicos-escolha NÃO foi encontrado no HTML.','erro');
+        return;
+    }
+
+    addLog('✅ Elemento #servicos-escolha encontrado.');
+
+    container.innerHTML='';
+
+    if(!CONFIG.servicos.length) {
+        addLog('❌ CONFIG.servicos está vazio.','erro');
+        container.innerHTML='<p>Nenhum serviço disponível.</p>';
+        return;
+    }
+
+    CONFIG.servicos.forEach((item,index)=>{
+        const nome=normalizarTexto(item?.nome||item?.Nome||item?.servico||item?.Servico||'');
+        const descricao=normalizarTexto(item?.descricao||item?.Descrição||'');
+
+        addLog('💆 Serviço ['+index+']: '+nome);
+
+        if(!nome) {
+            addLog('⚠️ Serviço ['+index+'] ignorado porque não possui nome.','erro');
+            return;
+        }
+
+        const botao=document.createElement('button');
+        botao.type='button';
+        botao.className='servico-btn';
+        botao.dataset.servico=nome;
+
+        botao.innerHTML=
+            '<i class="fas fa-shoe-prints"></i>'+
+            escapeHTML(nome)+
+            (descricao?'<span class="servico-descricao">'+escapeHTML(descricao)+'</span>':'');
+
+        botao.addEventListener('click',()=>{
+            document.querySelectorAll('.servico-btn').forEach(b=>b.classList.remove('selecionado'));
+            botao.classList.add('selecionado');
+            agendamento.servico=nome;
+            addLog('✅ Serviço selecionado: '+nome,'sucesso');
+        });
+
+        container.appendChild(botao);
+    });
+
+    addLog('🎉 SERVIÇOS RENDERIZADOS: '+container.querySelectorAll('.servico-btn').length,'sucesso');
+}
+
+/* ============================================================
+   DATA
+   ============================================================ */
+function dataISO(d) {
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function dataHoje() {
+    const d=new Date();
+    d.setHours(0,0,0,0);
+    return d;
+}
+
+function dataEhFutura(d) {
+    const hoje=dataHoje();
+    return d>=hoje;
+}
+
+function diaAtivo(d) {
+    const nome=DIAS_SEMANA[d.getDay()];
+    return CONFIG.diasAtivos.some(x=>normalizarComparacao(x)===normalizarComparacao(nome));
+}
+
+function formatarData(data) {
+    const p=data.split('-');
+    return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:data;
+}
+
+function obterMesesDisponiveis() {
+    const lista=[];
+    const hoje=dataHoje();
+
+    for(let i=0;i<24;i++) {
+        const d=new Date(hoje.getFullYear(),hoje.getMonth()+i,1);
+        const ultimo=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+        let existe=false;
+
+        for(let dia=1;dia<=ultimo;dia++) {
+            const teste=new Date(d.getFullYear(),d.getMonth(),dia);
+            teste.setHours(0,0,0,0);
+            if(dataEhFutura(teste)&&diaAtivo(teste)){existe=true;break;}
+        }
+
+        if(existe) {
+            lista.push({
+                valor:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),
+                nome:MESES[d.getMonth()]+' de '+d.getFullYear()
+            });
+        }
+    }
+
+    return lista;
+}
+
+function obterDiasSemanaDoMes(ano,mes) {
+    const encontrados={};
+    const lista=[];
+    const ultimo=new Date(ano,mes,0).getDate();
+
+    for(let dia=1;dia<=ultimo;dia++) {
+        const d=new Date(ano,mes-1,dia);
+        d.setHours(0,0,0,0);
+
+        if(!dataEhFutura(d)||!diaAtivo(d))continue;
+
+        const indice=d.getDay();
+        if(encontrados[indice])continue;
+
+        encontrados[indice]=true;
+        lista.push({indice,nome:DIAS_SEMANA[indice]});
+    }
+
+    return lista;
+}
+
+function obterDatasDoDia(ano,mes,indice) {
+    const lista=[];
+    const ultimo=new Date(ano,mes,0).getDate();
+
+    for(let dia=1;dia<=ultimo;dia++) {
+        const d=new Date(ano,mes-1,dia);
+        d.setHours(0,0,0,0);
+
+        if(!dataEhFutura(d)||!diaAtivo(d)||d.getDay()!==indice)continue;
+
+        const iso=dataISO(d);
+        lista.push({data:iso,dataFormatada:formatarData(iso)});
+    }
+
+    return lista;
+}
+
+function configurarData() {
+    const diasEl=document.getElementById('calendario-dias');
+    const mesEl=document.getElementById('mes-calendario');
+    const anterior=document.getElementById('mes-anterior');
+    const proximo=document.getElementById('mes-proximo');
+    const textoEl=document.getElementById('data-selecionada');
+    if(!diasEl||!mesEl||!anterior||!proximo) {
+        addLog('Elementos do calendário não encontrados.','erro');
+        return;
+    }
+
+    const hoje=dataHoje();
+    let anoVisivel=hoje.getFullYear();
+    let mesVisivel=hoje.getMonth();
+    const limiteMes=new Date(hoje.getFullYear(),hoje.getMonth()+23,1);
+
+    function limparSelecao(mensagem='Selecione uma data no calendário.') {
+        agendamento.data='';
+        agendamento.horario='';
+        requestDisponibilidade++;
+        if(textoEl)textoEl.textContent='';
+        renderizarHorarios(mensagem);
+    }
+
+    function renderizarCalendario() {
+        const primeiro=new Date(anoVisivel,mesVisivel,1);
+        const ultimoDia=new Date(anoVisivel,mesVisivel+1,0).getDate();
+        mesEl.textContent=MESES[mesVisivel]+' de '+anoVisivel;
+        anterior.disabled=(anoVisivel===hoje.getFullYear()&&mesVisivel===hoje.getMonth());
+        proximo.disabled=new Date(anoVisivel,mesVisivel,1)>=limiteMes;
+        diasEl.innerHTML='';
+
+        for(let i=0;i<primeiro.getDay();i++) {
+            const vazio=document.createElement('span');
+            vazio.className='cal-dia-vazio';
+            vazio.setAttribute('aria-hidden','true');
+            diasEl.appendChild(vazio);
+        }
+
+        for(let dia=1;dia<=ultimoDia;dia++) {
+            const data=new Date(anoVisivel,mesVisivel,dia);
+            data.setHours(0,0,0,0);
+            const iso=dataISO(data);
+            const habilitada=data>=hoje&&diaAtivo(data);
+            const botao=document.createElement('button');
+            botao.type='button';
+            botao.textContent=String(dia);
+            botao.disabled=!habilitada;
+            botao.setAttribute('aria-label',dia+' de '+MESES[mesVisivel]+' de '+anoVisivel+(habilitada?', data disponível para consulta':', data indisponível'));
+            if(habilitada)botao.classList.add('disponivel');
+            if(iso===dataISO(hoje))botao.classList.add('hoje');
+            if(iso===agendamento.data)botao.classList.add('selecionado');
+            if(habilitada)botao.addEventListener('click',async()=>{
+                agendamento.data=iso;
+                agendamento.horario='';
+                renderizarCalendario();
+                if(textoEl)textoEl.textContent='Data selecionada: '+formatarData(iso);
+                addLog('Data selecionada: '+iso,'sucesso');
+                await carregarDisponibilidade(iso);
+            });
+            diasEl.appendChild(botao);
+        }
+    }
+
+    anterior.addEventListener('click',()=>{
+        if(anterior.disabled)return;
+        mesVisivel--;
+        if(mesVisivel<0){mesVisivel=11;anoVisivel--;}
+        limparSelecao();
+        renderizarCalendario();
+    });
+    proximo.addEventListener('click',()=>{
+        if(proximo.disabled)return;
+        mesVisivel++;
+        if(mesVisivel>11){mesVisivel=0;anoVisivel++;}
+        limparSelecao();
+        renderizarCalendario();
+    });
+
+    renderizarCalendario();
+    addLog('Calendário carregado com os dias de atendimento ativos da planilha.','sucesso');
+}
+
+/* ============================================================
+   DISPONIBILIDADE
+   ============================================================ */
+function renderizarHorarios(mensagem) {
+    const grid=document.getElementById('horarios-grid');
+    if(!grid)return;
+
+    grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px;">'+escapeHTML(mensagem)+'</p>';
+}
+
+async function carregarDisponibilidade(data) {
+    const req=++requestDisponibilidade;
+    const grid=document.getElementById('horarios-grid');
+
+    if(!grid)return;
+
+    agendamento.horario='';
+    grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px;"><i class="fas fa-spinner fa-spin"></i> Consultando disponibilidade...</p>';
+
+    addLog('🔎 CONSULTANDO DISPONIBILIDADE PARA: '+data);
+
+    try {
+        const resposta=await apiGet('disponibilidade',{data:data});
+
+        if(req!==requestDisponibilidade)return;
+
+        addLog('📊 resposta.horarios existe? '+Array.isArray(resposta.horarios));
+        addLog('📊 Quantidade de horários disponíveis: '+(Array.isArray(resposta.horarios)?resposta.horarios.length:0));
+        logJSON('🕐 HORÁRIOS DISPONÍVEIS',resposta.horarios);
+
+        const disponiveis=(Array.isArray(resposta.horarios)?resposta.horarios:[])
+            .map(normalizarHora);
+
+        grid.innerHTML='';
+        let exibidos=0;
+
+        const agora=new Date();
+        disponiveis.forEach(hora=>{
+            if(!CONFIG.horariosAtivos.includes(hora))return;
+            let passado=false;
+            if(data===dataISO(agora)) {
+                const [h,m]=hora.split(':').map(Number);
+                passado=h<agora.getHours()||(h===agora.getHours()&&m<=agora.getMinutes());
+            }
+            if(passado)return;
+            const botao=document.createElement('button');
+            botao.type='button';
+            botao.className='horario-btn';
+            botao.textContent=hora;
+            botao.dataset.horario=hora;
+            botao.setAttribute('aria-label','Selecionar horário '+hora);
+            exibidos++;
+            botao.addEventListener('click',()=>{
+                document.querySelectorAll('.horario-btn').forEach(b=>b.classList.remove('selecionado'));
+                botao.classList.add('selecionado');
+                agendamento.horario=hora;
+                addLog('Horário selecionado: '+hora,'sucesso');
+            });
+            grid.appendChild(botao);
+        });
+
+        addLog('🎨 Botões de horários criados: '+grid.querySelectorAll('.horario-btn').length);
+        addLog('✅ Horários realmente disponíveis para seleção: '+exibidos,'sucesso');
+
+        if(!exibidos) {
+            const p=document.createElement('p');
+            p.style.cssText='grid-column:1/-1;text-align:center;padding:20px;';
+            p.textContent='Não há horários disponíveis nesta data. Escolha outro dia no calendário.';
+            grid.appendChild(p);
+        }
+
+    } catch(e) {
+        if(req!==requestDisponibilidade)return;
+        grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px;color:#dc3545;">❌ Erro ao consultar horários. Tente novamente em instantes.</p>';
+        addLog('💥 FALHA NA DISPONIBILIDADE: '+(e.message||e),'erro');
+        mostrarToast('Não foi possível consultar os horários. Tente novamente em instantes.','erro');
+    }
+}
+
+/* ============================================================
+   VALIDAÇÃO E FLUXO
+   ============================================================ */
+function irParaPasso(numero) {
+    document.querySelectorAll('.passo-conteudo').forEach(el=>el.classList.remove('ativo'));
+    document.querySelectorAll('.passo').forEach(el=>el.classList.remove('ativo'));
+
+    const conteudo=document.getElementById('passo-'+numero);
+    if(conteudo)conteudo.classList.add('ativo');
+
+    const indicador=document.querySelector('.passo[data-passo="'+numero+'"]');
+    if(indicador)indicador.classList.add('ativo');
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function proximoPasso(numero) {
+    const anterior=numero-1;
+    let ok=true;
+
+    if(anterior===1)ok=validarPasso1();
+    if(anterior===2)ok=validarPasso2();
+    if(anterior===3)ok=validarPasso3();
+    if(anterior===4)ok=await validarPasso4();
+
+    if(!ok)return;
+
+    if(numero===5)preencherResumo();
+    if(numero===6) {
+        const email=document.getElementById('email-convite');
+        if(email)email.textContent=agendamento.email || document.getElementById('email')?.value.trim() || '';
+    }
+    irParaPasso(numero);
+}
+
+function passoAnterior(numero){irParaPasso(numero);}
+
+let consentimentoAgenda = null;
+
+function obterChaveSolicitacaoAgenda(dados) {
+    const fingerprint = JSON.stringify(dados);
+    let registro = null;
+    try { registro = JSON.parse(sessionStorage.getItem('levita_chave_solicitacao') || 'null'); } catch (_) {}
+    if (registro && registro.fingerprint === fingerprint && registro.chave) return registro.chave;
+    const chave = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : 'levita-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    sessionStorage.setItem('levita_chave_solicitacao', JSON.stringify({ fingerprint, chave }));
+    return chave;
+}
+
+function definirConsentimentoAgenda(aceita) {
+    consentimentoAgenda = aceita;
+    const sim=document.getElementById('consentimento-sim');
+    const nao=document.getElementById('consentimento-nao');
+    if(sim) {
+        sim.classList.toggle('selecionada',aceita===true);
+        sim.setAttribute('aria-pressed',String(aceita===true));
+    }
+    if(nao) {
+        nao.classList.toggle('selecionada',aceita===false);
+        nao.setAttribute('aria-pressed',String(aceita===false));
+    }
+}
+
+function validarPasso1() {
+    const nome=document.getElementById('nome')?.value.trim();
+    const telefone=document.getElementById('telefone')?.value.trim();
+    const email=document.getElementById('email')?.value.trim();
+
+    if(!nome){mostrarToast('Digite seu nome completo.','erro');return false;}
+    if(telefone.replace(/\D/g,'').length<10){mostrarToast('Digite um telefone válido.','erro');return false;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){mostrarToast('Digite um e-mail válido.','erro');return false;}
+
+    Object.assign(agendamento,{nome,telefone,email});
+    return true;
+}
+
+function validarPasso2() {
+    const tipo=document.querySelector('.tipo-btn.selecionado');
+
+    if(!tipo){mostrarToast('Selecione o tipo de atendimento.','erro');return false;}
+
+    agendamento.tipo=tipo.dataset.tipo;
+
+    if(agendamento.tipo==='domicilio') {
+        const cep=document.getElementById('cep')?.value.replace(/\D/g,'')||'';
+        const numero=document.getElementById('numero-endereco')?.value.trim()||'';
+        const logradouro=document.getElementById('end-logradouro')?.textContent.trim()||'';
+        const bairro=document.getElementById('end-bairro')?.textContent.trim()||'';
+        const cidade=document.getElementById('end-cidade')?.textContent.trim()||'';
+        const uf=document.getElementById('end-uf')?.textContent.trim()||'';
+
+        if(cep.length!==8){mostrarToast('Informe um CEP válido.','erro');return false;}
+        if(!numero){mostrarToast('Informe o número do endereço.','erro');return false;}
+        if(!logradouro||logradouro==='-'){mostrarToast('Consulte o CEP antes de continuar.','erro');return false;}
+
+        Object.assign(agendamento,{
+            cep,numero,
+            complemento:document.getElementById('complemento-endereco')?.value.trim()||'',
+            logradouro,bairro,cidade,uf,
+            endereco:[logradouro,numero,document.getElementById('complemento-endereco')?.value.trim(),bairro,cidade,uf,'CEP '+cep].filter(Boolean).join(', ')
+        });
+    }
+
+    return true;
+}
+
+function validarPasso3() {
+    if(!agendamento.servico) {
+        const escolhido=document.querySelector('.servico-btn.selecionado');
+        if(escolhido)agendamento.servico=escolhido.dataset.servico;
+    }
+
+    if(!agendamento.servico){mostrarToast('Selecione um serviço.','erro');return false;}
+    return true;
+}
+
+async function validarPasso4() {
+    if(!agendamento.data){mostrarToast('Selecione uma data.','erro');return false;}
+    if(!agendamento.horario){mostrarToast('Selecione um horário.','erro');return false;}
+
+    try {
+        addLog('🔐 Revalidando disponibilidade antes de avançar...');
+        const resposta=await apiGet('disponibilidade',{data:agendamento.data});
+        const disponiveis=(resposta.horarios||[]).map(normalizarHora);
+
+        if(!disponiveis.includes(agendamento.horario)) {
+            mostrarToast('Este horário não está mais disponível.','erro');
+            await carregarDisponibilidade(agendamento.data);
+            return false;
+        }
+
+        addLog('✅ Horário continua disponível.','sucesso');
+        return true;
+    } catch(e) {
+        addLog('❌ Falha na revalidação: '+e.message,'erro');
+        mostrarToast('Não foi possível confirmar a disponibilidade.','erro');
+        return false;
+    }
+}
+
+function preencherResumo() {
+    const resumo=document.getElementById('resumo-agendamento');
+    if(!resumo)return;
+
+    const d=new Date(agendamento.data+'T00:00:00');
+    const dataTexto=DIAS_SEMANA[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
+    const tipo='Domiciliar';
+
+    resumo.innerHTML=
+        linhaResumo('Nome',agendamento.nome)+
+        linhaResumo('Telefone',agendamento.telefone)+
+        linhaResumo('E-mail',agendamento.email)+
+        linhaResumo('Tipo',tipo)+
+        linhaResumo('Serviço',agendamento.servico)+
+        linhaResumo('Data',dataTexto)+
+        linhaResumo('Horário',agendamento.horario)+
+        linhaResumo('Endereço',agendamento.endereco)+
+        linhaResumo('Status',agendamento.status || 'Será confirmado ao concluir',false);
+}
+
+function linhaResumo(rotulo,valor) {
+    return '<div class="linha"><span class="rotulo">'+escapeHTML(rotulo)+'</span><span class="valor">'+escapeHTML(valor)+'</span></div>';
+}
+
+/* ============================================================
+   CONFIRMAÇÃO
+   ============================================================ */
+async function confirmarAgendamento() {
+    if(consentimentoAgenda===null) {
+        mostrarToast('Escolha se deseja ou não receber o convite para sua agenda.','erro');
+        return;
+    }
+    if(!validarPasso1()||!validarPasso2()||!validarPasso3())return;
+    if(!(await validarPasso4()))return;
+
+    const botao=document.getElementById('btn-confirmar');
+    if(!botao)return;
+
+    const original=botao.innerHTML;
+    botao.disabled=true;
+    botao.innerHTML='<i class="fas fa-spinner fa-spin"></i> Salvando...';
+
+    try {
+        addLog('🔐 Última verificação de disponibilidade...');
+        const disponibilidade=await apiGet('disponibilidade',{data:agendamento.data});
+        const disponiveis=(disponibilidade.horarios||[]).map(normalizarHora);
+
+        if(!disponiveis.includes(agendamento.horario)) {
+            throw new Error('O horário selecionado acabou de ficar indisponível.');
+        }
+
+        const dados={
+            data:agendamento.data,
+            hora:agendamento.horario,
+            nome:agendamento.nome,
+            telefone:agendamento.telefone,
+            email:agendamento.email,
+            tipo:'Domiciliar',
+            servico:agendamento.servico,
+            endereco:agendamento.endereco,
+            logradouro:agendamento.logradouro,
+            bairro:agendamento.bairro,
+            cidade:agendamento.cidade,
+            uf:agendamento.uf,
+            numero:agendamento.numero,
+            complemento:agendamento.complemento,
+            cep:agendamento.cep,
+            status:'Confirmado',
+            consentimentoAgenda:consentimentoAgenda === true
+        };
+        dados.chaveSolicitacao = obterChaveSolicitacaoAgenda(dados);
+
+        const resposta=await apiPost('salvarAgendamento',dados);
+        logJSON('🎉 AGENDAMENTO SALVO',resposta);
+        if(!resposta || resposta.sucesso !== true) {
+            throw new Error(resposta && resposta.mensagem ? resposta.mensagem : 'A API não confirmou o agendamento.');
+        }
+
+        const registro=resposta.agendamento || {};
+        agendamento.id=registro.id || resposta.id || '';
+        agendamento.status=registro.status || 'Confirmado';
+
+        const dadosConfirmacao={
+            id:agendamento.id,
+            data:registro.data || dados.data,
+            horario:registro.hora || registro.horario || dados.hora,
+            nome:registro.nome || dados.nome,
+            telefone:registro.telefone || dados.telefone,
+            email:registro.email || dados.email,
+            tipo:agendamento.tipo,
+            servico:registro.servico || dados.servico,
+            endereco:registro.endereco || dados.endereco,
+            status:agendamento.status,
+            conviteAgenda:registro.conviteAgenda || {
+                consentido:dados.consentimentoAgenda,
+                status:dados.consentimentoAgenda ? 'Status não informado' : 'Não solicitado'
+            }
+        };
+        sessionStorage.setItem('agendamento_confirmado',JSON.stringify(dadosConfirmacao));
+        sessionStorage.removeItem('levita_chave_solicitacao');
+
+        limparCache();
+        preencherResumo();
+        mostrarToast('Agendamento confirmado com sucesso!','sucesso');
+        botao.innerHTML='<i class="fas fa-check"></i> Agendamento confirmado';
+
+        setTimeout(()=>{
+            window.location.href='obrigado.html';
+        },900);
+
+    } catch(e) {
+        addLog('💥 FALHA AO SALVAR: '+(e.message||e),'erro');
+        mostrarToast(e.message||'Não foi possível concluir o agendamento.','erro');
+        botao.disabled=false;
+        botao.innerHTML=original;
+    }
+}
+
+/* ============================================================
+   CEP
+   ============================================================ */
+async function buscarCEP() {
+    const input=document.getElementById('cep');
+    if(!input)return;
+
+    const cep=input.value.replace(/\D/g,'');
+
+    if(cep.length!==8){mostrarToast('Digite um CEP válido com 8 dígitos.','erro');return;}
+
+    mostrarLoading('Consultando endereço...');
+    addLog('📮 Consultando CEP '+cep+'...');
+
+    try {
+        const response=await fetch(API_CEP_URL+cep+'/json/');
+        const dados=await response.json();
+
+        if(dados.erro)throw new Error('CEP não encontrado.');
+
+        document.getElementById('end-logradouro').textContent=dados.logradouro||'-';
+        document.getElementById('end-bairro').textContent=dados.bairro||'-';
+        document.getElementById('end-cidade').textContent=dados.localidade||'-';
+        document.getElementById('end-uf').textContent=dados.uf||'-';
+        document.getElementById('endereco-completo').classList.add('visivel');
+
+        addLog('✅ CEP encontrado.','sucesso');
+        mostrarToast('Endereço encontrado.','sucesso');
+    } catch(e) {
+        addLog('❌ Erro CEP: '+e.message,'erro');
+        mostrarToast('CEP não encontrado ou serviço indisponível.','erro');
+    } finally {
+        esconderLoading();
+    }
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+    addLog('🚀 DOMContentLoaded disparado.');
+
+    const opcaoDomiciliar=document.querySelector('.tipo-btn[data-tipo="domicilio"]');
+    const enderecoDomicilio=document.getElementById('endereco-domicilio');
+    if(opcaoDomiciliar)opcaoDomiciliar.classList.add('selecionado');
+    if(enderecoDomicilio)enderecoDomicilio.style.display='block';
+
+    document.querySelectorAll('.tipo-btn').forEach(botao=>{
+        botao.addEventListener('click',()=>{
+            document.querySelectorAll('.tipo-btn').forEach(b=>b.classList.remove('selecionado'));
+            botao.classList.add('selecionado');
+
+            const tipo=botao.dataset.tipo;
+            const dom=document.getElementById('endereco-domicilio');
+
+            if(dom)dom.style.display='block';
+
+            agendamento.tipo='domicilio';
+            addLog('📍 Tipo selecionado: '+tipo);
+        });
+    });
+
+    const cep=document.getElementById('cep');
+    if(cep) {
+        cep.addEventListener('input',()=>{
+            let v=cep.value.replace(/\D/g,'').substring(0,8);
+            if(v.length>5)v=v.substring(0,5)+'-'+v.substring(5);
+            cep.value=v;
+        });
+        cep.addEventListener('keydown',e=>{
+            if(e.key==='Enter'){e.preventDefault();buscarCEP();}
+        });
+    }
+
+    const telefone=document.getElementById('telefone');
+    if(telefone) {
+        telefone.addEventListener('input',()=>{
+            let v=telefone.value.replace(/\D/g,'').substring(0,11);
+            if(v.length<=2)telefone.value=v?'('+v:'';
+            else if(v.length<=7)telefone.value='('+v.slice(0,2)+') '+v.slice(2);
+            else telefone.value='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+        });
+    }
+
+    carregarConfiguracoes();
+});
+</script>
+
+</body>
+</html>
