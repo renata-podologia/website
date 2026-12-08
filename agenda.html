@@ -612,6 +612,38 @@
             color: #dc3545;
         }
 
+        .consentimento-agenda {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 22px 0;
+            padding: 16px;
+            border: 1px solid #d7e0e2;
+            border-radius: 12px;
+            background: #f7faf9;
+            color: #40575b;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .consentimento-agenda input[type="checkbox"] {
+            width: 18px;
+            min-width: 18px;
+            height: 18px;
+            margin: 2px 0 0;
+            padding: 0;
+            accent-color: #2F5D62;
+        }
+        .consentimento-agenda strong {
+            display: block;
+            color: #2F5D62;
+            margin-bottom: 4px;
+        }
+        .consentimento-agenda small {
+            display: block;
+            color: #718287;
+            margin-top: 5px;
+        }
+
         @media(max-width: 768px) {
             body {
                 padding: 10px;
@@ -1137,6 +1169,15 @@
             </div>
 
         </div>
+
+        <label class="consentimento-agenda" for="consentimento-agenda">
+            <input type="checkbox" id="consentimento-agenda" value="sim">
+            <span>
+                <strong>Quero adicionar este atendimento à minha agenda</strong>
+                Autorizo o envio de um convite do Google Calendar para o e-mail informado no cadastro.
+                <small>A inclusão na sua agenda pessoal só acontece depois que você aceitar o convite. Esta opção é voluntária.</small>
+            </span>
+        </label>
 
         <div
             class="resumo-agendamento"
@@ -2028,7 +2069,8 @@ async function confirmarAgendamento() {
             numero:agendamento.numero,
             complemento:agendamento.complemento,
             cep:agendamento.cep,
-            status:'Confirmado'
+            status:'Confirmado',
+            consentimentoAgenda:document.getElementById('consentimento-agenda')?.checked === true
         };
 
         const resposta=await apiPost('salvarAgendamento',dados);
