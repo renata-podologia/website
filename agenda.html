@@ -1145,7 +1145,7 @@
 <script>
 /* ============================================================
    LEVITÀ PODÓLOGIA | AGENDAMENTO
-   API: LEVITA-ADMIN-23-2026-12-08
+   API: LEVITA-ADMIN-24-2026-12-08
    ============================================================ */
 
 const GOOGLE_APPS_SCRIPT_URL = window.LEVITA_API_URL;
@@ -1165,39 +1165,10 @@ let agendamento = {
 };
 let requestDisponibilidade = 0;
 
-/* ============================================================
-   CONSOLE VISÍVEL NA PRÓPRIA PÁGINA
-   ============================================================ */
-function addLog(mensagem, tipo='info') {
-    const log = document.getElementById('log');
-    const agora = new Date();
-    const hora = [agora.getHours(), agora.getMinutes(), agora.getSeconds()]
-        .map(v => String(v).padStart(2,'0')).join(':');
-
-    if (log) {
-        const linha = document.createElement('div');
-        linha.className = 'log-item ' + tipo;
-        linha.textContent = '[' + hora + '] ' + mensagem;
-        log.appendChild(linha);
-        log.scrollTop = log.scrollHeight;
-    }
-    console.log('[' + hora + ']', mensagem);
-}
-
-function limparLog() {
-    const log = document.getElementById('log');
-    if (log) log.innerHTML = '';
-    addLog('🧹 Console limpo.');
-}
-
-function logJSON(titulo, objeto) {
-    try {
-        const texto = JSON.stringify(objeto);
-        addLog(titulo + ': ' + texto);
-    } catch (e) {
-        addLog(titulo + ': [objeto não serializável]', 'erro');
-    }
-}
+/* Diagnósticos internos desativados na interface pública. */
+function addLog() {}
+function limparLog() {}
+function logJSON() {}
 
 function escapeHTML(valor) {
     return String(valor ?? '')
@@ -1439,7 +1410,7 @@ async function carregarConfiguracoes() {
         esconderLoading();
         statusAPI(false,'Erro na agenda');
         addLog('💥 FALHA NO CARREGAMENTO: '+(e.message||e),'erro');
-        mostrarToast('Não foi possível carregar a agenda. Veja o console da página.','erro');
+        mostrarToast('Não foi possível carregar a agenda. Tente novamente em instantes.','erro');
     }
 }
 
@@ -1788,9 +1759,9 @@ async function carregarDisponibilidade(data) {
 
     } catch(e) {
         if(req!==requestDisponibilidade)return;
-        grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px;color:#dc3545;">❌ Erro ao consultar horários. Veja o console abaixo.</p>';
+        grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:20px;color:#dc3545;">❌ Erro ao consultar horários. Tente novamente em instantes.</p>';
         addLog('💥 FALHA NA DISPONIBILIDADE: '+(e.message||e),'erro');
-        mostrarToast('Não foi possível consultar os horários. Veja o console da página.','erro');
+        mostrarToast('Não foi possível consultar os horários. Tente novamente em instantes.','erro');
     }
 }
 
