@@ -553,6 +553,121 @@
             color: #dc3545;
         }
 
+        /* Cartões e superfícies consistentes em todas as etapas */
+        .passo-conteudo {
+            padding: 26px;
+            border: 1px solid #e7eeee;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdfd 100%);
+            box-shadow: 0 8px 26px rgba(34, 69, 73, .055);
+        }
+        .passo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #edf1f1;
+        }
+        .passo-title i { color: #C9A227; }
+        .form-group {
+            padding: 2px;
+        }
+        .tipo-btn, .servico-btn, .horario-btn, .opcao-consentimento,
+        .calendario, .resumo-agendamento, .endereco-completo {
+            box-shadow: 0 4px 14px rgba(34, 69, 73, .045);
+        }
+        .tipo-btn, .servico-btn, .opcao-consentimento {
+            position: relative;
+            border-width: 1.5px;
+            border-color: #e2eaea;
+            border-radius: 16px;
+            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .tipo-btn:hover, .servico-btn:hover, .opcao-consentimento:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(34, 69, 73, .09);
+        }
+        .tipo-btn.selecionado, .servico-btn.selecionado,
+        .opcao-consentimento.selecionada {
+            border-color: #2F5D62;
+            background: #f1f7f6;
+            box-shadow: 0 0 0 3px rgba(47, 93, 98, .09), 0 8px 20px rgba(34, 69, 73, .07);
+        }
+        .servicos-escolha { gap: 16px; }
+        .servico-btn {
+            min-height: 112px;
+            padding: 20px;
+            line-height: 1.45;
+        }
+        .servico-btn i { font-size: 1.1rem; }
+        .servico-descricao { line-height: 1.55; }
+        .calendario {
+            border-color: #e2eaea;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .calendario-dias button {
+            border-radius: 11px;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+        .calendario-dias button.disponivel:hover { transform: scale(1.06); }
+        .horarios-grid { gap: 12px; }
+        .horario-btn {
+            min-height: 48px;
+            border-radius: 12px;
+            border-width: 1.5px;
+        }
+        .endereco-completo {
+            border: 1px solid #e2eaea;
+            border-radius: 14px;
+        }
+        .info-reserva {
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(34, 69, 73, .04);
+        }
+        .resumo-agendamento {
+            padding: 22px;
+            border-color: #e2eaea;
+            border-radius: 16px;
+            background: #fff;
+        }
+        .resumo-agendamento .linha {
+            align-items: flex-start;
+            padding: 13px 0;
+        }
+        .rotulo { min-width: 110px; }
+        .form-actions .btn {
+            min-height: 48px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        input, textarea, .input-icon select {
+            border-radius: 12px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        input:focus, textarea:focus, .input-icon select:focus {
+            box-shadow: 0 0 0 3px rgba(47, 93, 98, .10);
+        }
+        @media(max-width: 768px) {
+            .passo-conteudo {
+                padding: 20px 15px;
+                border-radius: 16px;
+            }
+            .passo-title { font-size: 1.15rem; }
+            .tipo-btn { min-height: 145px; }
+            .servico-btn { min-height: 94px; }
+            .resumo-agendamento { padding: 16px; }
+            .resumo-agendamento .linha { gap: 5px; }
+            .rotulo { min-width: 0; }
+            .calendario { padding: 12px; }
+        }
+        @media(max-width: 420px) {
+            .passo-indicador { gap: 6px; }
+            .passo { padding: 7px 10px; font-size: .76rem; }
+            .passo .numero { width: 23px; height: 23px; }
+            .form-actions { gap: 9px; }
+        }
+
         .consentimento-intro {
             max-width: 680px;
             margin: 0 auto 24px;
@@ -675,12 +790,7 @@
         <p class="header-subtitle">
             Escolha o serviço, a data e o horário mais conveniente para você.
         </p>
-
-        <div class="api-status" id="api-status">
-            <i class="fas fa-circle"></i>
-            <span>Conectando à agenda...</span>
-        </div>
-    </div>
+</div>
 
     <div class="passo-indicador">
 
