@@ -22,8 +22,6 @@ As páginas que utilizam a API carregam esse arquivo antes do próprio código J
 
 - `agenda.html`
 - `admin.html`
-- `agendamento.html`
-- `agendamendo_bkp.html`
 
 O arquivo disponibiliza o endereço em `window.LEVITA_API_URL` e a identificação da versão em `window.LEVITA_API_VERSION`.
 
